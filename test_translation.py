@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import compiler as c
+import graphics
+from make_patch import apply_patch
 
 
 class Catalog(unittest.TestCase):
@@ -48,6 +50,54 @@ class Catalog(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         c.compile_rom()
                     self.assertEqual(result.read_bytes(), b"OK")
+
+    def test_lzss(self):
+        for data in (b"ABCDEFG", b"ABC"*1840, bytes(range(256))*22):
+            packed = graphics.pack(data)
+            self.assertEqual(graphics.unpack(packed, 0), (data, len(packed)))
+
+    def test_map_guard(self):
+        try:
+            source = c.source_file().read_bytes()
+        except ValueError:
+            self.skipTest("ROM local ausente")
+        block = next(b for b in self.blocks if self.items[0x196fa] in b["items"])
+        block["keep_in_place"] = False
+        with self.assertRaisesRegex(ValueError, "mapa de pouso"):
+            c.build(source, self.blocks, lambda _: None)
+
+    def test_graphics_and_patch(self):
+        try:
+            source = c.source_file().read_bytes()
+        except ValueError:
+            self.skipTest("ROM local ausente")
+        out = c.build(source, self.blocks, lambda _: None)
+        ips = c.BASE / "Starflight-PTBR-v1.1.ips"
+        self.assertEqual(apply_patch(source, ips.read_bytes()), out)
+        for bank, layout, refs, maps, titles, buttons in graphics.SCREENS:
+            old_bank = graphics.unpack(source, bank)[0]
+            old_map = graphics.unpack(source, layout)[0]
+            width = len(titles)*40
+            allowed = {y*width + x + n for x, y, _ in buttons for n in range(6)}
+            for page, (en, pt) in enumerate(titles):
+                allowed.update(y*width + page*40 + 4 + n for y in range(3)
+                               for n in range(2*max(len(en), len(pt))))
+            for ref, addr in zip(refs, maps):
+                new_bank = int.from_bytes(out[ref:ref+4], "big")
+                new_map = int.from_bytes(out[addr:addr+4], "big") - 4
+                self.assertGreaterEqual(min(new_bank, new_map), c.SIZE)
+                tiles = graphics.unpack(out, new_bank)[0]
+                grid = graphics.unpack(out, new_map)[0]
+                self.assertEqual(len(tiles), int.from_bytes(out[ref+10:ref+12], "big"))
+                self.assertEqual(len(grid), len(old_map))
+                for i, (cell,) in enumerate(struct.iter_unpack(">H", grid)):
+                    off = (cell & 2047)*32
+                    self.assertLess(off, len(tiles))
+                    if i not in allowed:
+                        self.assertEqual(grid[2*i:2*i+2], old_map[2*i:2*i+2])
+                        self.assertEqual(tiles[off:off+32], old_bank[off:off+32])
+        self.assertEqual(out[0xb9f90:0xb9fcc], source[0xb9f90:0xb9fcc])
+        self.assertEqual(out[0xb9fcc+64:0xba10c], source[0xb9fcc+64:0xba10c])
 
     def test_rom_layout(self):
         try:
@@ -90,7 +140,8 @@ class Catalog(unittest.TestCase):
                         pos = int.from_bytes(out[ref:ref+4], "big")
                         self.assertGreaterEqual(pos, c.SIZE)
                         self.assertEqual(pos % 2, 0)
-                        self.assertEqual(out[pos:pos+len(pt)+1], c.encode(item, pt), key)
+                        expected = c.encode(item, pt)
+                        self.assertEqual(out[pos:pos+len(expected)], expected, key)
             if block.get("relocate_compact"):
                 self.assertEqual(out[pos], 255)
         self.assertEqual(original[0x1970b:0x1972b], out[0x1970b:0x1972b])

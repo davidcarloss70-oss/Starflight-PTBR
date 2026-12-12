@@ -6,6 +6,8 @@ import json
 import struct
 import sys
 
+import graphics
+
 BASE = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
 ROM_INPUT = BASE / "starflight_original.bin"
 ROM_OUTPUT = BASE / "starflight_translated.bin"
@@ -28,6 +30,8 @@ def policy(block, item):
         return "preserve"
     if block.get("relocate_compact"):
         return "compact"
+    if item.get("table_entry") and item.get("references"):
+        return "move"
     if block.get("keep_in_place"):
         return "fixed"
     if block.get("type") == "compact" or any(not i.get("references") for i in block["items"]):
@@ -45,7 +49,7 @@ def validate(item, mode, text):
     if not text.strip() or not text.isascii() or not text.isprintable():
         raise ValueError(prefix + "use texto ASCII sem acentos. Use r para quebra de linha.")
     limit = item.get("max_length", len(en))
-    if mode in ("compact", "fixed") and len(text) > limit:
+    if (mode in ("compact", "fixed") or item.get("table_entry")) and len(text) > limit:
         raise ValueError(prefix + f"{len(text)} caracteres. Limite de {limit}.")
     for marker in "*^/r%+&":
         if text.count(marker) != en.count(marker):
@@ -147,6 +151,11 @@ def build(original, blocks, log=print):
                 moved += 1
     if not fixed + moved:
         raise ValueError("Não há traduções para aplicar.")
+    graphics.apply(rom, original, cursor, write)
+    # A instrução de pouso divide a área com a tabela de desenho da grade.
+    if (rom[0x19356:0x1935a] != original[0x19356:0x1935a]
+            or rom[0x1970b:0x1972b] != original[0x1970b:0x1972b]):
+        raise ValueError("A instrução ou a borda do mapa de pouso foi deslocada.")
     # Mesmo ajuste de inicialização da versão anterior, antes da soma final.
     write(0xFFFD0, b"\x66\x02", b"\x4e\x71")
     checksum = sum(v for v, in struct.iter_unpack(">H", rom[0x200:SIZE])) & 0xffff

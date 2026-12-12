@@ -222,9 +222,9 @@ class TranslatorApp(tk.Tk):
         if mode == "preserve":
             self.portuguese_text.configure(state="disabled")
             self.detail_flag_var.set("Item protegido. Os dados originais serão mantidos.")
-        elif mode in ("fixed", "compact"):
+        elif mode in ("fixed", "compact") or item.get("table_entry"):
             limit = item.get("max_length", len(item["english"]))
-            self.detail_flag_var.set(f"Espaço fixo de {limit} caracteres. Preserve controles e use maiúsculas sem acentos.")
+            self.detail_flag_var.set(f"Limite de {limit} caracteres. Preserve controles e use maiúsculas sem acentos.")
         else:
             self.detail_flag_var.set("Texto realocável. Preserve controles e use maiúsculas sem acentos.")
 

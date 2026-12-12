@@ -1122,12 +1122,14 @@
         "offset_hex": "0x01C0FE",
         "offset": 114942,
         "english": "COBALT",
-        "portuguese": "COBAL.",
+        "portuguese": "COBALTO",
         "terminator": 255,
         "references": [
           "0x01C0A4"
         ],
-        "type": "standard"
+        "type": "standard",
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x01C105",
@@ -1208,12 +1210,14 @@
         "offset_hex": "0x01C14C",
         "offset": 115020,
         "english": "ANTIMONY",
-        "portuguese": "ANTIMON.",
+        "portuguese": "ANTIMONIO",
         "terminator": 255,
         "references": [
           "0x01C0CC"
         ],
-        "type": "standard"
+        "type": "standard",
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x01C155",
@@ -1230,23 +1234,27 @@
         "offset_hex": "0x01C160",
         "offset": 115040,
         "english": "MERCURY",
-        "portuguese": "MERCUR.",
+        "portuguese": "MERCURIO",
         "terminator": 255,
         "references": [
           "0x01C0D4"
         ],
-        "type": "standard"
+        "type": "standard",
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x01C168",
         "offset": 115048,
         "english": "TUNGSTEN",
-        "portuguese": "TUNGST.",
+        "portuguese": "TUNGSTENIO",
         "terminator": 255,
         "references": [
           "0x01C0D8"
         ],
-        "type": "standard"
+        "type": "standard",
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x01C171",
@@ -7111,7 +7119,7 @@
         "offset_hex": "0x030382",
         "offset": 197506,
         "english": "01-01-4620  BON VOYAGEr   YOU ARE ABOUT TO EMBARK ON YOUR FIRST MISSION.  IN YOUR BANK ACCOUNT YOU WILL FIND THE AMOUNT OF 50,000 MONETARY UNITS (M.U.).  THIS MONEY IS TO BE SPENT TRAINING YOUR CREW, CONFIGURING YOUR SHIP, AND PURCHASING ANY NECESSARY MATERIALS.r   OF COURSE YOU MAY WISH TO LEAVE SOME PORTION OF THIS IN THE BANK.  AT THIS STAGE OF THE OPERATION OUR PRIMARY GOAL IS TO GATHER INFORMATION. CONSEQUENTLY, YOUR OBJECTIVES ARE -r   1. SEEK OUT AND EXPLORE STRANGEr      NEW WORLDSr   2. BOLDLY GO WHERE NO MAN HASr      GONE BEFOREr   3. ESTABLISH CONTACT WITH ANYr      SENTIENTSr   4. CAPTURE AND BRING BACKr      NON-SENTIENT LIFEFORMSr   5. RECORD ALIEN LIFEFORM DATAr   6. BRING BACK ALIEN ARTIFACTSr   7. BRING BACK ANY VALUABLEr      MINERALS (INCLUDING ENDURIUM)r   8. KEEP FROM GETTING BRUTALLYr      KILLEDr   WE HAVE LITTLE INFORMATION TO OFFER CONCERNING WHAT YOU MIGHT FIND.  WE SUGGEST, HOWEVER, THAT YOU AVOID THE AREA OF SPACE AROUND THE COORDINATES 135,84 SINCE THAT IS WHERE WE LOST CONTACT WITH TWO OF OUR EARLIER SHIPS.r   SCOUT REPORTS INDICATE A HIGH DENSITY OF MINERALS IN THE MOUNTAINOUS REGIONS OF THE INNERMOST PLANET OF OUR SYSTEM.r   FURTHER, WE HAVE FOUND INFORMATION THAT LEADS US TO BELIEVE THAT THERE MAY BE SOME RUINS OF THE OLD EMPIRE AT COORDINATES 17N X 162E ON THE SECOND PLANET OF THE NEIGHBORING K-CLASS SYSTEM.r   WE HAVE ALSO RECEIVED SOME INDICATION OF ALIEN ACTIVITY IN THE SYSTEM 175,94.  GOOD LUCK, AND A SAFE RETURN.r",
-        "portuguese": "01-01-4620  BOA VIAGEMr   SUA PRIMEIRA MISSAO ESTA PRESTES A COMECAR. VOCE TEM 50.000 UNIDADES MONETARIAS (MU) NA CONTA. USE ESSE DINHEIRO PARA TREINAR A TRIPULACAO, EQUIPAR A NAVE E COMPRAR SUPRIMENTOS.r   VALE A PENA DEIXAR UMA RESERVA NO BANCO. NESTA FASE, NOSSA PRIORIDADE E REUNIR INFORMACOES. SEUS OBJETIVOS SAO OS SEGUINTES -r   1. DESCUBRA E EXPLORE NOVOSr      MUNDOS ESTRANHOSr   2. VA AUDACIOSAMENTE AONDEr      NINGUEM JAMAIS FOIr   3. FACA CONTATO COM OUTRASr      ESPECIES INTELIGENTESr   4. CAPTURE E TRAGA FORMAS DEr      VIDA NAO SAPIENTESr   5. CATALOGUE A VIDA ALIENIGENAr   6. TRAGA ARTEFATOS ALIENIGENASr   7. TRAGA MINERAIS VALIOSOS,r      INCLUSIVE ENDURIUMr   8. TENTE NAO MORRER DE FORMAr      BRUTALr   SABEMOS POUCO SOBRE O QUE VOCE VAI ENCONTRAR. EVITE AS PROXIMIDADES DE 135,84. FOI LA QUE PERDEMOS CONTATO COM DUAS NAVES.r   OS BATEDORES RELATAM GRANDE CONCENTRACAO DE MINERAIS NAS MONTANHAS DO PLANETA MAIS PROXIMO DO NOSSO SOL.r   HA INDICIOS DE RUINAS DO ANTIGO IMPERIO EM 17N X 162E, NO SEGUNDO PLANETA DO SISTEMA VIZINHO DE CLASSE K.r   TAMBEM DETECTAMOS SINAIS DE ATIVIDADE ALIENIGENA NO SISTEMA 175,94. BOA SORTE E VOLTE EM SEGURANCA.r",
+        "portuguese": "01-01-4620  BOA VIAGEMr   SUA PRIMEIRA MISSAO ESTA PRESTES A COMECAR. VOCE TEM 50.000 UNIDADES MONETARIAS (MU) NA CONTA. USE ESSE DINHEIRO PARA TREINAR A TRIPULACAO, EQUIPAR A NAVE E COMPRAR SUPRIMENTOS.r   VALE A PENA DEIXAR UMA RESERVA NO BANCO. NESTA FASE, NOSSA PRIORIDADE E REUNIR INFORMACOES. SEUS OBJETIVOS -r   1. DESCUBRA E EXPLORE MUNDOSr      DESCONHECIDOSr   2. OUSE IR AONDEr      NINGUEM JAMAIS FOIr   3. FACA CONTATO COM OUTRASr      ESPECIES INTELIGENTESr   4. CAPTURE E TRAGA FORMAS DEr      VIDA NAO SAPIENTESr   5. CATALOGUE A VIDA ALIENIGENAr   6. TRAGA ARTEFATOS ALIENIGENASr   7. TRAGA MINERAIS VALIOSOS,r      INCLUSIVE ENDURIUMr   8. TENTE NAO MORRER DE FORMAr      BRUTALr   SABEMOS POUCO SOBRE O QUE VOCE VAI ENCONTRAR. EVITE AS PROXIMIDADES DE 135,84. FOI LA QUE PERDEMOS CONTATO COM DUAS NAVES.r   OS BATEDORES RELATAM GRANDE CONCENTRACAO DE MINERAIS NAS MONTANHAS DO PLANETA MAIS PROXIMO DO NOSSO SOL.r   HA INDICIOS DE RUINAS DO ANTIGO IMPERIO EM 17N X 162E, NO SEGUNDO PLANETA DO SISTEMA VIZINHO DE CLASSE K.r   TAMBEM DETECTAMOS SINAIS DE ATIVIDADE ALIENIGENA NO SISTEMA 175,94. BOA SORTE E VOLTE EM SEGURANCA.r",
         "terminator": 255,
         "references": [
           "0x030326"
@@ -10340,13 +10348,15 @@
         "offset_hex": "0x070F4A",
         "offset": 462666,
         "english": "ANTIMONY",
-        "portuguese": "ANTIMON.",
+        "portuguese": "ANTIMONIO",
         "terminator": null,
         "references": [
           "0x006AEC"
         ],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x070F52",
@@ -10364,25 +10374,29 @@
         "offset_hex": "0x070F5C",
         "offset": 462684,
         "english": "MERCURY",
-        "portuguese": "MERCUR.",
+        "portuguese": "MERCURIO",
         "terminator": null,
         "references": [
           "0x006AF4"
         ],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x070F63",
         "offset": 462691,
         "english": "TUNGSTEN",
-        "portuguese": " TUNGST.",
+        "portuguese": "TUNGSTENIO",
         "terminator": null,
         "references": [
           "0x006AF8"
         ],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       },
       {
         "offset_hex": "0x070F75",
@@ -11474,7 +11488,7 @@
         "offset_hex": "0x07673D",
         "offset": 485181,
         "english": "CHARGES",
-        "portuguese": "CARGA",
+        "portuguese": "NOS",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -11520,7 +11534,7 @@
         "offset_hex": "0x076779",
         "offset": 485241,
         "english": "EFFICIENCY",
-        "portuguese": " EFIC.NAVE",
+        "portuguese": "EFIC.!NAVE",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -11756,7 +11770,7 @@
         "offset_hex": "0x076889",
         "offset": 485513,
         "english": "WARSHIP.",
-        "portuguese": "DE LUTA.",
+        "portuguese": "MILITAR.",
         "terminator": 255,
         "references": [
           "0x00F5D8"
@@ -11822,7 +11836,7 @@
         "offset_hex": "0x0768CB",
         "offset": 485579,
         "english": "WEAPON TYPE:",
-        "portuguese": "TIPO ARMA:",
+        "portuguese": "TIPO DE ARMA",
         "terminator": 255,
         "references": [
           "0x00F692"
@@ -11921,7 +11935,7 @@
         "offset_hex": "0x07693B",
         "offset": 485691,
         "english": "TWIN BEAM.",
-        "portuguese": "RAIO DUP.",
+        "portuguese": "RAIO DUPLO",
         "terminator": 255,
         "references": [
           "0x00F73E"
@@ -17149,10 +17163,14 @@
         "offset_hex": "0x03A16B",
         "offset": 237931,
         "english": "FLUX",
-        "portuguese": "FLUX",
-        "references": [],
+        "portuguese": "FLUXO",
+        "references": [
+          "0x03A12C"
+        ],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -17221,10 +17239,14 @@
         "offset_hex": "0x01C0F4",
         "offset": 114932,
         "english": "LEAD",
-        "portuguese": "CHUM",
-        "references": [],
+        "portuguese": "CHUMBO",
+        "references": [
+          "0x01C09C"
+        ],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -17239,10 +17261,14 @@
         "offset_hex": "0x01C0F9",
         "offset": 114937,
         "english": "IRON",
-        "portuguese": "FE",
-        "references": [],
+        "portuguese": "FERRO",
+        "references": [
+          "0x01C0A0"
+        ],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -17257,10 +17283,14 @@
         "offset_hex": "0x01C113",
         "offset": 114963,
         "english": "ZINC",
-        "portuguese": "ZN",
-        "references": [],
+        "portuguese": "ZINCO",
+        "references": [
+          "0x01C0B0"
+        ],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -17419,10 +17449,14 @@
         "offset_hex": "0x01C317",
         "offset": 115479,
         "english": "CALM",
-        "portuguese": "CALM",
-        "references": [],
+        "portuguese": "CALMO",
+        "references": [
+          "0x01C302"
+        ],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "table_entry": true,
+        "max_length": 8
       }
     ]
   },
@@ -17965,11 +17999,15 @@
         "offset_hex": "0x070EFE",
         "offset": 462590,
         "english": "LEAD",
-        "portuguese": "CHUM",
-        "references": [],
+        "portuguese": "CHUMBO",
+        "references": [
+          "0x006ABC"
+        ],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -17984,11 +18022,15 @@
         "offset_hex": "0x070F02",
         "offset": 462594,
         "english": "IRON",
-        "portuguese": "  FE",
-        "references": [],
+        "portuguese": "FERRO",
+        "references": [
+          "0x006AC0"
+        ],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -18003,11 +18045,15 @@
         "offset_hex": "0x070F06",
         "offset": 462598,
         "english": "COBALT",
-        "portuguese": "COBAL.",
-        "references": [],
+        "portuguese": "COBALTO",
+        "references": [
+          "0x006AC4"
+        ],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -18060,11 +18106,15 @@
         "offset_hex": "0x070F18",
         "offset": 462616,
         "english": "ZINC",
-        "portuguese": "  ZN",
-        "references": [],
+        "portuguese": "ZINCO",
+        "references": [
+          "0x006AD0"
+        ],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -18357,7 +18407,7 @@
         "offset_hex": "0x07671D",
         "offset": 485149,
         "english": "PLANET",
-        "portuguese": "ABAIXO",
+        "portuguese": " ASTRO",
         "references": [],
         "type": "standard",
         "terminator": null,
@@ -18613,7 +18663,7 @@
         "offset_hex": "0x076715",
         "offset": 485141,
         "english": "DROP!ON",
-        "portuguese": "LANCE",
+        "portuguese": "USE!NO",
         "references": [],
         "type": "standard",
         "terminator": 0
@@ -18649,7 +18699,7 @@
         "offset_hex": "0x076737",
         "offset": 485175,
         "english": "SUPER",
-        "portuguese": "MAIS",
+        "portuguese": "TURBO",
         "references": [],
         "type": "standard",
         "terminator": 0
@@ -18793,10 +18843,14 @@
         "offset_hex": "0x01C123",
         "offset": 114979,
         "english": "TIN",
-        "portuguese": "SN",
-        "references": [],
+        "portuguese": "ESTANHO",
+        "references": [
+          "0x01C0B8"
+        ],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "table_entry": true,
+        "max_length": 10
       }
     ]
   },
@@ -18811,11 +18865,35 @@
         "offset_hex": "0x070F26",
         "offset": 462630,
         "english": "TIN",
-        "portuguese": " SN",
-        "references": [],
+        "portuguese": "ESTANHO",
+        "references": [
+          "0x006AD8"
+        ],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "table_entry": true,
+        "max_length": 10
+      }
+    ]
+  },
+  {
+    "block_id": 276,
+    "start_offset_hex": "0x01C2CF",
+    "end_offset_hex": "0x01C2D1",
+    "type": "standard",
+    "keep_in_place": true,
+    "items": [
+      {
+        "offset_hex": "0x01C2CF",
+        "offset": 115407,
+        "english": "TO",
+        "portuguese": "A",
+        "terminator": 255,
+        "references": [
+          "0x01C254"
+        ],
+        "type": "standard"
       }
     ]
   }

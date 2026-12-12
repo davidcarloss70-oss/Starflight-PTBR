@@ -17,7 +17,7 @@ Outra opção é colocar a ROM original junto do editor, com o nome `Starflight 
 | Arquivo | SHA-256 desta revisão |
 | --- | --- |
 | Original | `b3bbbdaa5700e6db2d2c2645ec73df4272daf43613b3d17fb4760fa584bcffe3` |
-| Traduzido | `2a58bd162e88929921e20b8e4397c45103b64da86948a2a20ad8c208ff068b2c` |
+| Traduzido | `a1474ed6184092e4e085ea9ba8eaa66c9dbba17c507eb4be7a18c4fc64bb6be6` |
 
 ## Editar
 
@@ -30,32 +30,36 @@ Itens protegidos incluem dados gráficos, nomes e alfabetos usados para digitar.
 
 ## Limites e testes
 
-O catálogo tem 1.439 entradas. Nesta revisão, 1.332 tiveram o texto alterado e 107 foram preservadas. Esses números medem o catálogo e não representam uma porcentagem do jogo inteiro.
+O catálogo tem 1.440 entradas. Nesta revisão, 1.335 tiveram o texto alterado e 105 foram preservadas. Esses números medem o catálogo e não representam uma porcentagem do jogo inteiro.
 
 No Genesis Plus GX foram verificados o início, a entrada do nome do capitão, a primeira mensagem de Operações, a criação e atribuição de tripulação, o nome da nave, a saída da base, os menus em órbita, o salvamento e a retomada após reiniciar. A campanha completa e o hardware físico ainda não foram testados.
 
-Alguns títulos, botões e indicadores gráficos permanecem em inglês. Para ajudar nos primeiros passos, use estas equivalências.
+### Interface e mapas
 
-| Tela | Comandos |
-| --- | --- |
-| Personnel • Pessoal | Add cria um tripulante, Assign distribui as funções, Train abre o treinamento e Delete apaga a ficha |
-| Ship Construction • Estaleiro | Name batiza a nave, Buy compra, Sell vende, Repair repara e TV indica o veículo terrestre |
-| Operations • Operações | Prev volta, Repeat repete, More avança o texto e Next passa à próxima mensagem |
-| Trade Depot • Comércio | Buy compra e Sell vende |
-| Painel de voo | Fuel indica combustível, Shield escudo, Armor blindagem, Damage danos e Cargo carga |
+Os títulos e os 20 botões de Pessoal, Operações, Estaleiro, Veículo Terrestre e Entreposto são imagens. O compilador agora reconstrói esses painéis em português. Os indicadores de voo, posição e distância no mapa estelar e a escala de altitude no pouso também foram alterados. Essas alterações gráficas não entram na contagem de textos.
 
-Para reduzir riscos de corte, certos nomes de materiais e comandos usam abreviações. Os Thrynn conservam a fala sibilante. Os nomes próprios de espécies e personagens foram mantidos.
+Na seleção do local de pouso, mova a seta com o direcional. A confirma e C cancela. A correção anterior da borda foi mantida. Nesta revisão, a área da grade e da seta coincidiu pixel a pixel com a original em cinco capturas de teste, incluindo a transição para a superfície. O compilador bloqueia alterações que desloquem a instrução de pouso ou modifiquem os dados adjacentes.
+
+Os minerais aparecem por extenso nas listas revisadas. Alguns comandos e indicadores usam abreviações, como COMB para combustível, BLIND para blindagem e VT para veículo terrestre. Os Thrynn conservam a fala sibilante. Nomes próprios, marcas, créditos originais e termos técnicos podem permanecer em inglês. Ainda pode haver textos embutidos em imagens ou sequências que não apareceram nos testes.
 
 ## Desenvolvimento
 
 Use Python 3.11 com Tkinter. O editor, o compilador e os testes usam a biblioteca padrão.
 
 ```powershell
-python -m unittest -v
 python compiler.py
 python make_patch.py
+python -m unittest -v
 python translator_gui.py
 ```
+
+Os testes de integração precisam da ROM local. Eles conferem os ponteiros, a soma do cabeçalho, a grade de pouso e a preservação das células fora dos títulos e botões. Depois de editar o catálogo, gere novamente o IPS antes de testar, pois o teste compara o resultado do patch com a compilação atual.
+
+### Adaptação a outros jogos
+
+O módulo `graphics.py` lê e grava blocos LZSS e monta imagens de 8 × 8 pixels com 4 bits por pixel. O utilitário `make_patch.py` gera e confere o IPS para os tamanhos desta edição. Para outro jogo de Mega Drive, primeiro identifique a revisão, a fonte, os códigos de controle, as tabelas de ponteiros, a compressão e o espaço disponível. Os endereços, limites de tela e ajustes de inicialização deste projeto são específicos de Starflight.
+
+### Editor para Windows
 
 Para gerar o executável Windows, instale PyInstaller no seu ambiente e execute `python -m PyInstaller --onefile --windowed --name StarflightTradutor translator_gui.py`. Copie o executável de `dist` para a pasta do catálogo. O argumento `--compilar` gera a ROM sem abrir a interface.
 
@@ -67,6 +71,6 @@ O arquivo [COMO_FUNCIONA_E_LIMITACOES.txt](COMO_FUNCIONA_E_LIMITACOES.txt) regis
 
 - **[davidcarloss70-oss](https://github.com/davidcarloss70-oss)** — criação e coordenação do projeto, engenharia reversa, tradução original e ferramentas.
 - **Claude (Anthropic)** — assistência na engenharia reversa e nas primeiras versões da tradução.
-- **Codex (OpenAI)** — revisão do português e das pistas, conclusão da etapa de recuperação de textos bloqueados, correções no compilador e no editor, geração do IPS e testes de jogo no Genesis Plus GX.
+- **Codex (OpenAI)** — revisão do português e das pistas, recuperação de textos bloqueados, conclusão da tradução dos cinco painéis da base, correções no compilador e no editor, proteção da borda do mapa de pouso, geração do IPS e testes no Genesis Plus GX.
 
 Esta é uma tradução de fãs. Os créditos acima dizem respeito ao projeto de tradução.
