@@ -76,6 +76,16 @@ python verificar_campanha.py "C:\RetroArch\cores\genesis_plus_gx_libretro.dll"
 
 O programa executa a sequência de comandos, identifica os caracteres de 8 × 8 pixels e compara letras, números e pontuação com o catálogo. Ele ignora espaços e quebras de linha. O teste pode acusar diferenças se a versão do núcleo mudar o tempo das ações, a resolução ou a paleta. Os estados ficam na memória durante o teste. O programa não lê nem grava partidas do jogador.
 
+### Conferir as falas fora dos encontros
+
+Acrescente a opção `--falas` para testar mais 546 textos de comunicação. Na revisão atual, eles ocuparam 1.251 páginas do leitor. Essa etapa cria uma cópia temporária da ROM e direciona o leitor de registros para as falas, em lotes de até 40. Os campos variáveis recebem exemplos de nomes de capitão, nave e assunto. Ao final, o script descarta a cópia.
+
+```powershell
+python verificar_campanha.py "C:\RetroArch\cores\genesis_plus_gx_libretro.dll" --falas
+```
+
+O teste confere os caracteres e a paginação no leitor de registros. A caixa de diálogo usada nos encontros tem outras dimensões. A escolha da resposta, o comportamento de cada espécie e a montagem dos nomes durante a conversa precisam de testes durante uma partida.
+
 ### Adaptação a outros jogos
 
 O módulo `graphics.py` lê e grava blocos LZSS e monta imagens de 8 × 8 pixels com 4 bits por pixel. O utilitário `make_patch.py` gera e confere o IPS para os tamanhos desta edição. Para outro jogo de Mega Drive, primeiro identifique a revisão, a fonte, os códigos de controle, as tabelas de ponteiros, a compressão e o espaço disponível. Os endereços, limites de tela e ajustes de inicialização deste projeto são específicos de Starflight.

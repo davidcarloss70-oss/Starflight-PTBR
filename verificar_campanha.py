@@ -1,6 +1,6 @@
 """Teste opcional da tradução no Genesis Plus GX (libretro, Windows x64).
 
-Uso: python verificar_campanha.py CAMINHO_DO_NUCLEO
+Uso: python verificar_campanha.py CAMINHO_DO_NUCLEO [--falas]
 Sem arquivos de save, sem rede e sem modificar a ROM.
 """
 import ctypes as ct
@@ -53,7 +53,7 @@ class Game(ct.Structure):
 
 
 class Emulator:
-    def __init__(self, core, folder):
+    def __init__(self, core, folder, path=ROM_OUTPUT):
         self.directory = str(folder).encode()
         self.buttons = set()
         self.pixel_format = 0
@@ -78,9 +78,9 @@ class Emulator:
         bind("input_poll", lambda: None, None)
         bind("input_state", lambda port, dev, idx, key: int(port == 0 and key in self.buttons),
              ct.c_int16, u, u, u, u)
-        self.rom = ROM_OUTPUT.read_bytes()
+        self.rom = path.read_bytes()
         lib.retro_init()
-        self.game = Game(str(ROM_OUTPUT).encode(), self.rom, len(self.rom), None)
+        self.game = Game(str(path).encode(), self.rom, len(self.rom), None)
         if not lib.retro_load_game(ct.byref(self.game)):
             lib.retro_deinit()
             raise RuntimeError("O núcleo não carregou a ROM.")
@@ -150,6 +150,22 @@ class Emulator:
                 if any(mask):
                     chars.append(GLYPHS.get(zlib.crc32(mask), "~"))
         return "".join(chars)
+
+
+def read_pages(em, initial, interval):
+    observed = ""
+    for step in range(80):
+        em.play(str(initial) if step == 0 else f"A:5 {interval}")
+        # O canto superior esquerdo fica azul enquanto a janela está aberta.
+        stride = 4 if em.pixel_format == 1 else 2
+        offset = 176*em.pitch + 32*stride
+        corner = em.frame[offset:offset+stride]
+        if step == 0:
+            background = corner
+        elif corner != background:
+            return observed, step
+        observed += em.read(32, 176, 31, 2)
+    raise ValueError("A janela de texto não fechou.")
 
 
 def verify(em):
@@ -226,19 +242,8 @@ def verify(em):
         em.restore(ground)
         # Posicionar uma ruína de teste ao lado do VT e selecionar o registro.
         em.fixture(0xb7e4, bytes.fromhex("08b6000d000103ff03ff") + bytes([number, 0]))
-        observed = ""
-        for step in range(80):
-            em.play("60" if step == 0 else "A:5 55")
-            # O canto superior esquerdo fica azul enquanto a janela está aberta.
-            stride = 4 if em.pixel_format == 1 else 2
-            offset = 176*em.pitch + 32*stride
-            corner = em.frame[offset:offset+stride]
-            if step == 0:
-                background = corner
-            elif corner != background:
-                break
-            observed += em.read(32, 176, 31, 2)
-            pages += 1
+        observed, count = read_pages(em, 60, 55)
+        pages += count
         check(f"Registro {number}", observed, entry)
     print(f"Ruínas e registros: {len(records)} entradas, {pages} páginas.")
 
@@ -257,13 +262,71 @@ def verify(em):
     print("Rota assistida: cerimônia e mensagem final verificadas.")
 
 
+    return ground
+
+
+def verify_dialogue(core, directory, ground):
+    """Ensaio de renderização. Não escolhe respostas nem simula a diplomacia."""
+    blocks = json.loads(JSON_INPUT.read_text("utf8"))
+    groups = {17, 18, 22, 23, 24, 26, 27, 28, 29, 30, 31, 34, *range(204, 219)}
+    items = [i for b in blocks if b["block_id"] in groups for i in b["items"]]
+    if len(items) != 546:
+        raise ValueError("O conjunto de falas mudou. Confira a seleção do teste.")
+    sample = str.maketrans({"*": "MARIANA", "^": "AURORA", "%": "VORAN",
+                            "+": "ESTRELA", "&": "ORION", "/": "O IMPERIO ANTIGO"})
+    base = ROM_OUTPUT.read_bytes()
+    preview = Path(directory)/"previa.bin"
+    pages = 0
+    for batch in range(0, len(items), 40):
+        # Em uma cópia descartável, apontar as 40 entradas do leitor de
+        # registros para as falas. O jogo mantém a fonte e a paginação.
+        rom = bytearray(base)
+        cursor = 0x1e0000
+        expected = []
+        for n, item in enumerate(items[batch:batch+40]):
+            off = item["offset"] + len(item.get("prefix", ""))
+            if item["references"]:
+                ref = int(item["references"][0], 16)
+                off = int.from_bytes(base[ref:ref+4], "big")
+            target = item["portuguese"][len(item.get("prefix", "")):]
+            if base[off:off+len(target)] != target.encode():
+                raise ValueError(f"Texto ausente em {off:06X}. Compile de novo.")
+            rendered = target.translate(sample)
+            if rendered != target:
+                data = rendered.encode() + bytes([255])
+                if cursor+len(data) > len(base) or base[cursor:cursor+len(data)] != bytes([255])*len(data):
+                    raise ValueError("Área de prévia ocupada.")
+                off = cursor
+                rom[off:off+len(data)] = data
+                cursor += len(data)
+            pos = 0x32052+4*n
+            rom[pos:pos+4] = off.to_bytes(4, "big")
+            expected.append(rendered)
+        preview.write_bytes(rom)
+        em = Emulator(core, directory, preview)
+        try:
+            for n, target in enumerate(expected):
+                em.restore(ground)
+                em.fixture(0xb7e4, bytes.fromhex("08b6000d000103ff03ff")+bytes([n+1, 0]))
+                observed, count = read_pages(em, 30, 21)
+                pages += count
+                if observed != target.replace("r", "").replace(" ", ""):
+                    raise ValueError(f"Falha de exibição em {items[batch+n]['offset_hex']}.")
+        finally:
+            em.lib.retro_unload_game()
+            em.lib.retro_deinit()
+    print(f"Falas: {len(items)} textos conferidos no leitor de registros em {pages} páginas.")
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 2 and not (len(sys.argv) == 3 and sys.argv[2] == "--falas"):
         sys.exit("Informe o caminho do núcleo Genesis Plus GX para libretro.")
     with tempfile.TemporaryDirectory() as directory:
         em = Emulator(sys.argv[1], directory)
         try:
-            verify(em)
+            ground = verify(em)
         finally:
             em.lib.retro_unload_game()
             em.lib.retro_deinit()
+        if "--falas" in sys.argv:
+            verify_dialogue(sys.argv[1], directory, ground)
