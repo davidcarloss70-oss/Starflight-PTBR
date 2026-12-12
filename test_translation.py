@@ -78,6 +78,56 @@ class Catalog(unittest.TestCase):
                 pos = stop+1
             self.assertEqual(out[pos], 255)
 
+    def test_ruins_and_sensor(self):
+        try:
+            source = c.source_file().read_bytes()
+        except ValueError:
+            self.skipTest("ROM local ausente")
+        out = c.build(source, self.blocks, lambda _: None)
+        expected = []
+        for a in sorted(a for a in self.items if 0x320f0 <= a <= 0x34774):
+            entry = self.items[a]["portuguese"].removeprefix("Gt")
+            expected.append(entry)
+            if a in (0x320f0, 0x32a5c):
+                expected.extend(entry[n:] for n, ch in enumerate(entry) if ch == "r")
+        self.assertEqual(len(expected), 40)
+        for n, s in enumerate(expected, 1):
+            pos = struct.unpack_from(">I", out, 0x3204e+4*n)[0]
+            self.assertEqual(out[pos:out.index(255, pos)].rstrip(), s.rstrip().encode(), n)
+        for ref, word in [(0xf678, b"INATIVAS."), (0xf682, b"ATIVAS.")]:
+            pos = struct.unpack_from(">I", out, ref)[0]
+            self.assertEqual(out[pos:out.index(255, pos)], word)
+
+    def test_artifact_panels(self):
+        try:
+            source = c.source_file().read_bytes()
+        except ValueError:
+            self.skipTest("ROM local ausente")
+        out = c.build(source, self.blocks, lambda _: None)
+        seen = set()
+        for ref in range(0x76658, 0x7669c, 4):
+            old = struct.unpack_from(">I", source, ref)[0]
+            pos = struct.unpack_from(">I", out, ref)[0]
+            self.assertGreaterEqual(pos, c.SIZE)
+            start = pos
+            while pos < start+80:
+                if source[old] == 0:
+                    self.assertEqual(out[pos], 0)
+                    old += 1
+                    pos += 1
+                    continue
+                item = self.items[old]
+                seen.add(old)
+                data = c.encode(item, item["portuguese"])
+                self.assertEqual(data, out[pos:pos+len(data)])
+                pos += len(data)
+                old += len(c.encode(item, item["english"]))
+                if data[-1] & 128:
+                    break
+            else:
+                self.fail(f"Descrição sem terminador em {start:06X}")
+        self.assertEqual(len(seen), len(c.artifact_rows(self.blocks)))
+
     def test_menu_boundaries(self):
         slots = sorted(c.MENU_SLOTS)
         for off, next_off in zip(slots[::2], slots[1::2]):
@@ -155,7 +205,9 @@ class Catalog(unittest.TestCase):
                 old = c.encode(item, en)
                 self.assertEqual(original[off:off+len(old)], old, key)
                 mode = c.policy(block, item)
-                if mode == "compact":
+                if item.get("artifact_row"):
+                    self.assertEqual(out[off:off+len(old)], old)
+                elif mode == "compact":
                     if item["references"]:
                         ref = int(item["references"][0], 16)
                         pos = int.from_bytes(out[ref:ref+4], "big")

@@ -86,6 +86,8 @@ def validate(item, mode, text):
             raise ValueError(prefix + "use letras maiúsculas.")
     if item.get("high_bit") and text[-1] in " !.":
         raise ValueError(prefix + "termine o rótulo com uma letra ou um número.")
+    if item.get("artifact_row") and not all(ch in " ABCDEFGHIJKLMNOPQRSTUVWXYZ!" for ch in text):
+        raise ValueError(prefix + "use apenas letras maiúsculas e espaços no painel de artefatos.")
     if item["offset"] == 0x1f417:
         if not text.endswith("r") or any(not t.strip() for t in text[:-1].split("r")):
             raise ValueError(prefix + "preserve os quatro assuntos e o r final.")
@@ -109,6 +111,54 @@ def encode(item, text):
     if item.get("high_bit"):
         return data[:-1] + bytes([data[-1] | 128])
     return data + bytes([item["terminator"]])
+
+
+def artifact_rows(blocks):
+    return sorted((i for b in blocks for i in b["items"] if i.get("artifact_row")),
+                  key=lambda i: i["offset"])
+
+
+def pack_artifacts(blocks, original, rom, cursor, write):
+    """A tabela tem 17 ponteiros, com três entradas para o Ovo Negro."""
+    rows = artifact_rows(blocks)
+    if not rows:
+        return cursor, 0
+    by_offset = {item["offset"]: item for item in rows}
+    targets = {}
+    visited = set()
+    refs = 0
+    for ref in range(0x76658, 0x7669c, 4):
+        address = original[ref:ref+4]
+        start = int.from_bytes(address, "big")
+        if start not in targets:
+            targets[start] = cursor
+            data = bytearray()
+            pos = start
+            while pos < 0x76833:
+                if original[pos] == 0:
+                    data.append(0)
+                    pos += 1
+                    continue
+                item = by_offset.get(pos)
+                if item is None or pos in visited:
+                    raise ValueError(f"Linha de artefato ausente ou sobreposta em {pos:06X}.")
+                visited.add(pos)
+                old = encode(item, item["english"])
+                if original[pos:pos+len(old)] != old:
+                    raise ValueError(f"Descrição de artefato divergente em {pos:06X}.")
+                data.extend(encode(item, item["portuguese"]))
+                pos += len(old)
+                if item.get("high_bit"):
+                    break
+            if not data or not data[-1] & 128 or cursor+len(data) > len(rom):
+                raise ValueError(f"Descrição de artefato inválida em {start:06X}.")
+            rom[cursor:cursor+len(data)] = data
+            cursor = (cursor+len(data)+1) & ~1
+        write(ref, address, targets[start].to_bytes(4, "big"))
+        refs += 1
+    if len(visited) != len(rows):
+        raise ValueError("Há linhas de artefato sem referência.")
+    return cursor, refs
 
 
 def build(original, blocks, log=print):
@@ -164,6 +214,10 @@ def build(original, blocks, log=print):
             mode = policy(block, item)
             en, pt, off = item["english"], item["portuguese"], item["offset"]
             validate(item, mode, pt)
+            if item.get("artifact_row"):
+                moved += int(pt != en)
+                kept += int(pt == en)
+                continue
             if pt == en:
                 kept += 1
                 continue
@@ -189,6 +243,21 @@ def build(original, blocks, log=print):
                 if item.get("independent"):
                     data = encode(item, pt).ljust(len(old), b"\xff")
                 write(target, original[target:target+len(data)], data)
+                if off in (0x320f0, 0x32a5c):
+                    # As ruínas compartilham sequências de três registros.
+                    # A primeira começa depois de um ponteiro. As demais
+                    # começam na quebra r, e não na letra seguinte.
+                    base = 0x32056 if off == 0x320f0 else 0x3208e
+                    before_breaks = [k for k, ch in enumerate(en) if ch == "r"]
+                    after_breaks = [k for k, ch in enumerate(pt) if ch == "r"]
+                    for n, (before, after) in enumerate(zip(before_breaks, after_breaks)):
+                        ref = base + 4*n
+                        write(ref, (off+before).to_bytes(4, "big"), (off+after).to_bytes(4, "big"))
+                        pointers += 1
+                if off == 0x768e7:
+                    # DIS + ARMED. virou IN + ATIVAS.
+                    write(0xf682, (off+3).to_bytes(4, "big"), (off+2).to_bytes(4, "big"))
+                    pointers += 1
                 if off == 0x1f417:
                     # Cada assunto após a quebra tem ponteiro próprio na tabela.
                     for n, (before, after) in enumerate(zip(en.split("r")[:-1], pt.split("r")[:-1])):
@@ -210,6 +279,8 @@ def build(original, blocks, log=print):
                 moved += 1
     if not fixed + moved:
         raise ValueError("Não há traduções para aplicar.")
+    cursor, artifact_refs = pack_artifacts(blocks, original, rom, cursor, write)
+    pointers += artifact_refs
     graphics.apply(rom, original, cursor, write)
     # A instrução de pouso divide a área com a tabela de desenho da grade.
     if (rom[0x19356:0x1935a] != original[0x19356:0x1935a]

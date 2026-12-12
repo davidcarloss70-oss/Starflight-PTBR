@@ -17,7 +17,7 @@ Outra opção é colocar a ROM original junto do editor, com o nome `Starflight 
 | Arquivo | SHA-256 desta revisão |
 | --- | --- |
 | Original | `b3bbbdaa5700e6db2d2c2645ec73df4272daf43613b3d17fb4760fa584bcffe3` |
-| Traduzido | `9c665d06b9b1d60a72b5acaea7faf62d6c6b20abc33ba43dd3eac2bf6215c65d` |
+| Traduzido | `96e8d9c794ff8ba365d1edc2b6b1d8cdf7d577e417bc237c32040d0a6f9232be` |
 
 ## Editar
 
@@ -30,11 +30,20 @@ Itens protegidos incluem dados gráficos, nomes e alfabetos usados para digitar.
 
 ## Limites e testes
 
-O catálogo tem 1.441 entradas. Nesta revisão, 1.337 tiveram o texto alterado e 104 foram preservadas. Esses números medem o catálogo e não representam uma porcentagem do jogo inteiro.
+O catálogo tem 1.442 entradas. Nesta revisão, 1.338 tiveram o texto alterado e 104 foram preservadas. Esses números medem o catálogo e não representam uma porcentagem do jogo inteiro.
 
 No Genesis Plus GX foram verificados o início, a entrada do nome do capitão, a primeira mensagem de Operações, a criação e atribuição de tripulação, o nome da nave, a saída da base, os menus em órbita, o salvamento e a retomada após reiniciar. A exploração incluiu ainda pilotagem do VT, mapa de superfície, inventário, reserva de combustível, resgate, sensores planetários e de naves, análise, registro de planeta e os quatro assuntos específicos de uma conversa com os Menestréis.
 
-Para verificar cenas distantes entre si, foram usados estados temporários de teste no emulador. Com a data avançada na memória, foram abertas as 21 mensagens de Operações de 4620. Os testes isolados cobriram os sete motivos de derrota, o aviso de danos ao Planeta de Cristal, a cerimônia de vitória e os créditos. O IPS e a ROM gerada não contêm esses estados. Uma partida contínua até a vitória, todos os encontros, as ruínas e o hardware físico continuam sem validação integral.
+O teste de campanha usou o Genesis Plus GX com estados temporários na memória do emulador. O percurso começa em um jogo novo, passa pela base e chega à superfície. Para conferir cenas distantes entre si, o teste altera a data, os itens e a posição do veículo em situações específicas. A etapa final começa com a coleta do artefato e inclui o retorno à nave, a decolagem e a cerimônia. A ROM e o IPS não incluem os atalhos de teste.
+
+| Grupo | O que foi conferido |
+| --- | --- |
+| Operações | 21 comunicados de 4620 em 25 páginas |
+| Ruínas e registros | 40 entradas em 190 páginas, incluindo o diário e as pistas de localização |
+| Artefatos | 17 descrições no painel de funções |
+| Encerramentos | 7 causas de derrota e a mensagem da cerimônia de vitória |
+
+A conferência de caracteres verifica o que o jogo exibe nas cenas listadas. Ela não avalia sozinha a qualidade da tradução. Ainda faltam uma partida completa sem intervenções, o teste de todas as variações de diálogo, o acesso a cada ruína pelo percurso normal e a verificação no console físico.
 
 ### Interface e mapas
 
@@ -57,6 +66,16 @@ python translator_gui.py
 
 Os testes de integração precisam da ROM local. Eles conferem os ponteiros, a soma do cabeçalho, a grade de pouso e a preservação das células fora dos títulos e botões. Depois de editar o catálogo, gere novamente o IPS antes de testar, pois o teste compara o resultado do patch com a compilação atual.
 
+### Repetir o teste da campanha
+
+O teste opcional `verificar_campanha.py` requer a ROM traduzida e o núcleo Genesis Plus GX para libretro, testado no Windows x64. Use o caminho de uma cópia confiável do núcleo.
+
+```powershell
+python verificar_campanha.py "C:\RetroArch\cores\genesis_plus_gx_libretro.dll"
+```
+
+O programa executa a sequência de comandos, identifica os caracteres de 8 × 8 pixels e compara letras, números e pontuação com o catálogo. Ele ignora espaços e quebras de linha. O teste pode acusar diferenças se a versão do núcleo mudar o tempo das ações, a resolução ou a paleta. Os estados ficam na memória durante o teste. O programa não lê nem grava partidas do jogador.
+
 ### Adaptação a outros jogos
 
 O módulo `graphics.py` lê e grava blocos LZSS e monta imagens de 8 × 8 pixels com 4 bits por pixel. O utilitário `make_patch.py` gera e confere o IPS para os tamanhos desta edição. Para outro jogo de Mega Drive, primeiro identifique a revisão, a fonte, os códigos de controle, as tabelas de ponteiros, a compressão e o espaço disponível. Os endereços, limites de tela e ajustes de inicialização deste projeto são específicos de Starflight.
@@ -73,6 +92,6 @@ O arquivo [COMO_FUNCIONA_E_LIMITACOES.txt](COMO_FUNCIONA_E_LIMITACOES.txt) regis
 
 - **[davidcarloss70-oss](https://github.com/davidcarloss70-oss)** — criação e coordenação do projeto, engenharia reversa, tradução original e ferramentas.
 - **Claude (Anthropic)** — assistência na engenharia reversa e nas primeiras versões da tradução.
-- **Codex (OpenAI)** — revisão do português e das pistas, recuperação de textos bloqueados, conclusão da tradução dos cinco painéis da base, correções no compilador e no editor, proteção da borda do mapa de pouso, ajustes de sensores, diálogos e telas finais, geração do IPS e testes no Genesis Plus GX.
+- **Codex (OpenAI)** — revisão do português e das pistas, recuperação de textos bloqueados, conclusão da tradução dos cinco painéis da base, correções no compilador e no editor, proteção da borda do mapa de pouso, correções em sensores, diálogos, registros e artefatos, testes automatizados de campanha, geração do IPS e testes no Genesis Plus GX.
 
 Esta é uma tradução de fãs. Os créditos acima dizem respeito ao projeto de tradução.

@@ -7119,7 +7119,7 @@
         "offset_hex": "0x030382",
         "offset": 197506,
         "english": "01-01-4620  BON VOYAGEr   YOU ARE ABOUT TO EMBARK ON YOUR FIRST MISSION.  IN YOUR BANK ACCOUNT YOU WILL FIND THE AMOUNT OF 50,000 MONETARY UNITS (M.U.).  THIS MONEY IS TO BE SPENT TRAINING YOUR CREW, CONFIGURING YOUR SHIP, AND PURCHASING ANY NECESSARY MATERIALS.r   OF COURSE YOU MAY WISH TO LEAVE SOME PORTION OF THIS IN THE BANK.  AT THIS STAGE OF THE OPERATION OUR PRIMARY GOAL IS TO GATHER INFORMATION. CONSEQUENTLY, YOUR OBJECTIVES ARE -r   1. SEEK OUT AND EXPLORE STRANGEr      NEW WORLDSr   2. BOLDLY GO WHERE NO MAN HASr      GONE BEFOREr   3. ESTABLISH CONTACT WITH ANYr      SENTIENTSr   4. CAPTURE AND BRING BACKr      NON-SENTIENT LIFEFORMSr   5. RECORD ALIEN LIFEFORM DATAr   6. BRING BACK ALIEN ARTIFACTSr   7. BRING BACK ANY VALUABLEr      MINERALS (INCLUDING ENDURIUM)r   8. KEEP FROM GETTING BRUTALLYr      KILLEDr   WE HAVE LITTLE INFORMATION TO OFFER CONCERNING WHAT YOU MIGHT FIND.  WE SUGGEST, HOWEVER, THAT YOU AVOID THE AREA OF SPACE AROUND THE COORDINATES 135,84 SINCE THAT IS WHERE WE LOST CONTACT WITH TWO OF OUR EARLIER SHIPS.r   SCOUT REPORTS INDICATE A HIGH DENSITY OF MINERALS IN THE MOUNTAINOUS REGIONS OF THE INNERMOST PLANET OF OUR SYSTEM.r   FURTHER, WE HAVE FOUND INFORMATION THAT LEADS US TO BELIEVE THAT THERE MAY BE SOME RUINS OF THE OLD EMPIRE AT COORDINATES 17N X 162E ON THE SECOND PLANET OF THE NEIGHBORING K-CLASS SYSTEM.r   WE HAVE ALSO RECEIVED SOME INDICATION OF ALIEN ACTIVITY IN THE SYSTEM 175,94.  GOOD LUCK, AND A SAFE RETURN.r",
-        "portuguese": "01-01-4620  BOA VIAGEMr   SUA PRIMEIRA MISSAO ESTA PRESTES A COMECAR. VOCE TEM 50.000 UNIDADES MONETARIAS (MU) NA CONTA. USE ESSE DINHEIRO PARA TREINAR A TRIPULACAO, EQUIPAR A NAVE E COMPRAR SUPRIMENTOS.r   VALE A PENA DEIXAR UMA RESERVA NO BANCO. NESTA FASE, NOSSA PRIORIDADE E REUNIR INFORMACOES. SEUS OBJETIVOS -r   1. DESCUBRA E EXPLORE MUNDOSr      DESCONHECIDOSr   2. OUSE IR AONDEr      NINGUEM JAMAIS FOIr   3. FACA CONTATO COM OUTRASr      ESPECIES INTELIGENTESr   4. CAPTURE E TRAGA FORMAS DEr      VIDA NAO SAPIENTESr   5. CATALOGUE A VIDA ALIENIGENAr   6. TRAGA ARTEFATOS ALIENIGENASr   7. TRAGA MINERAIS VALIOSOS,r      INCLUSIVE ENDURIUMr   8. TENTE NAO MORRER DE FORMAr      BRUTALr   SABEMOS POUCO SOBRE O QUE VOCE VAI ENCONTRAR. EVITE AS PROXIMIDADES DE 135,84. FOI LA QUE PERDEMOS CONTATO COM DUAS NAVES.r   OS BATEDORES RELATAM GRANDE CONCENTRACAO DE MINERAIS NAS MONTANHAS DO PLANETA MAIS PROXIMO DO NOSSO SOL.r   HA INDICIOS DE RUINAS DO ANTIGO IMPERIO EM 17N X 162E, NO SEGUNDO PLANETA DO SISTEMA VIZINHO DE CLASSE K.r   TAMBEM DETECTAMOS SINAIS DE ATIVIDADE ALIENIGENA NO SISTEMA 175,94. BOA SORTE E VOLTE EM SEGURANCA.r",
+        "portuguese": "01-01-4620  BOA VIAGEMr   SUA PRIMEIRA MISSAO ESTA PRESTES A COMECAR. VOCE TEM 50.000 UNIDADES MONETARIAS (MU) NA CONTA. USE ESSE DINHEIRO PARA TREINAR A TRIPULACAO, EQUIPAR A NAVE E COMPRAR SUPRIMENTOS.r   VALE A PENA DEIXAR UMA RESERVA NO BANCO. NESTA FASE, NOSSA PRIORIDADE E REUNIR INFORMACOES. OBJETIVOS:r   1. DESCUBRA E EXPLORE MUNDOSr      DESCONHECIDOSr   2. OUSE IR AONDEr      NINGUEM JAMAIS FOIr   3. FACA CONTATO COM OUTRASr      ESPECIES INTELIGENTESr   4. CAPTURE E TRAGA FORMAS DEr      VIDA NAO SAPIENTESr   5. CATALOGUE A VIDA ALIENIGENAr   6. TRAGA ARTEFATOS ALIENIGENASr   7. TRAGA MINERAIS VALIOSOS,r      INCLUSIVE ENDURIUMr   8. TENTE NAO MORRER DE FORMAr      BRUTALr   SABEMOS POUCO SOBRE O QUE VOCE VAI ENCONTRAR. EVITE AS PROXIMIDADES DE 135,84. FOI LA QUE PERDEMOS CONTATO COM DUAS NAVES.r   OS BATEDORES RELATAM GRANDE CONCENTRACAO DE MINERAIS NAS MONTANHAS DO PLANETA MAIS PROXIMO DO NOSSO SOL.r   HA INDICIOS DE RUINAS DO ANTIGO IMPERIO EM 17N X 162E, NO SEGUNDO PLANETA DO SISTEMA VIZINHO DE CLASSE K.r   TAMBEM DETECTAMOS SINAIS DE ATIVIDADE ALIENIGENA NO SISTEMA 175,94. BOA SORTE E VOLTE EM SEGURANCA.r",
         "terminator": 255,
         "references": [
           "0x030326"
@@ -7130,7 +7130,7 @@
         "offset_hex": "0x030948",
         "offset": 198984,
         "english": "02-01-4620  UNPLEASANT NEWSr   IT IS NECESSARY TO GIVE YOU SOME UNPLEASANT NEWS.  YOU MAY HAVE BEEN AWARE THAT FOR THE LAST SEVERAL YEARS SCIENTISTS HAVE BEEN OBSERVING ANOMALOUS FLUCTUATIONS IN THE RADIATION LEVELS OF OUR SUN.r   WHILE YOU HAVE BEEN AWAY IT HAS BEEN ASCERTAINED THAT THE STABILITY OF OUR SUN IS DEFINITELY DETERIORATING.  HOW MUCH TIME WE HAVE UNTIL THERE IS A FATALLY LARGE FLARE, WE ARE STILL NOT SURE, BUT THERE IS LITTLE DOUBT THAT THIS WILL EVENTUALLY OCCUR.r   AS YET, WE HAVE NO CLUE AS TO THE CAUSE OF THIS INSTABILITY.  THEREFORE, WE MUST ASSUME THAT THERE IS NOTHING WE CAN DO TO CHANGE THE SITUATION.  IN VIEW OF THIS THE ONLY OPTION AVAILABLE TO US IS TO GET AS MANY COLONISTS OFF OF ARTH AS WE CAN.r   YOU CAN BE INVALUABLE TO US IN THIS.  FIRST WE NEED ENDURIUM TO POWER THE SHIPS WE WILL BUILD.  WE WILL PAY WELL FOR ANY THAT YOU CAN BRING BACK.  SECONDLY, WE NEED TO KNOW WHERE TO SEND THE COLONISTS.r   AS YOU MAY HAVE ALREADY DISCOVERED, YOUR SHIP IS EQUIPPED WITH HOMING DRONES WHICH YOU MAY USE TO LOG YOUR RECOMMENDATIONS.  THIS IS SO THAT WE CAN MOVE THE COLONISTS OUT AS QUICKLY AS POSSIBLE.r   IN ADDITION, A SENSOR HAS BEEN INSTALLED WHICH WILL INFORM YOU OF THE STELLAR CONDITION UPON ENTERING A SYSTEM.  YOUR SHIP COMPUTER WILL INFORM YOU IN THE EVENT THAT A FLARE IS IMMINENT.r   WE ADVISE CAUTION WHILE IN SYSTEMS WHICH ARE MORE THAN SLIGHTLY UNSTABLE. BEING CAUGHT IN A SOLAR FLARE WOULD CERTAINLY BE FATAL.r   IN YOUR MANUAL WE HAVE OUTLINED THE CRITERIA WHICH WILL BE IMPORTANT IN YOUR EVALUATION OF VIABLE COLONY WORLDS.  YOU WILL BE REWARDED FOR RECOMMENDATIONS OF VALUABLE PLANETS AND PENALIZED FOR RECOMMENDATIONS OF PLANETS WHICH TURN OUT TO BE UNINHABITABLE.r   CONSIDER CAREFULLY BEFORE LOGGING A PLANET.r",
-        "portuguese": "02-01-4620  MAS NOTICIASr   TEMOS MAS NOTICIAS. COMO TALVEZ SAIBA, HA ANOS OS CIENTISTAS OBSERVAM VARIACOES ANORMAIS NOS NIVEIS DE RADIACAO DO NOSSO SOL.r   DURANTE SUA AUSENCIA, CONFIRMAMOS QUE O SOL ESTA CADA VEZ MAIS INSTAVEL. NAO SABEMOS QUANTO TEMPO RESTA ATE UMA ERUPCAO FATAL, MAS TUDO INDICA QUE ELA VAI ACONTECER.r   AINDA NAO DESCOBRIMOS A CAUSA. ATE SEGUNDA ORDEM, DEVEMOS SUPOR QUE NAO PODEMOS EVITAR O DESASTRE. NOSSA UNICA OPCAO E RETIRAR DE ARTH O MAIOR NUMERO POSSIVEL DE COLONOS.r   SUA AJUDA E VITAL. PRECISAMOS DE ENDURIUM PARA ABASTECER AS NAVES QUE VAMOS CONSTRUIR. PAGAREMOS BEM PELO QUE TROUXER. TAMBEM PRECISAMOS SABER PARA ONDE MANDAR OS COLONOS.r   SUA NAVE LEVA DRONES GUIADOS. USE-OS PARA REGISTRAR OS PLANETAS QUE RECOMENDA. ASSIM PODEREMOS ENVIAR OS COLONOS O QUANTO ANTES.r   INSTALAMOS UM SENSOR QUE INFORMA A CONDICAO DA ESTRELA AO ENTRAR EM CADA SISTEMA. O COMPUTADOR AVISARA SE UMA ERUPCAO ESTIVER PROXIMA.r   REDOBRE O CUIDADO EM SISTEMAS COM INSTABILIDADE MAIS QUE LEVE. SER ATINGIDO POR UMA ERUPCAO SOLAR SERIA FATAL.r   O MANUAL EXPLICA COMO AVALIAR PLANETAS PARA COLONIZACAO. BOAS RECOMENDACOES RENDEM RECOMPENSAS. INDICAR UM PLANETA INABITAVEL RESULTA EM MULTA.r   PENSE BEM ANTES DE REGISTRAR UM PLANETA.r",
+        "portuguese": "02-01-4620  NOTICIAS RUINSr   HA ANOS OS CIENTISTAS OBSERVAM VARIACOES ANORMAIS NOS NIVEIS DE RADIACAO DO NOSSO SOL.r   DURANTE SUA AUSENCIA, CONFIRMAMOS QUE O SOL ESTA CADA VEZ MAIS INSTAVEL. NAO SABEMOS QUANTO TEMPO RESTA ATE UMA ERUPCAO FATAL, MAS TUDO INDICA QUE ELA VAI ACONTECER.r   AINDA NAO DESCOBRIMOS A CAUSA. ATE SEGUNDA ORDEM, DEVEMOS SUPOR QUE NAO PODEMOS EVITAR O DESASTRE. NOSSA UNICA OPCAO E RETIRAR DE ARTH O MAIOR NUMERO POSSIVEL DE COLONOS.r   SUA AJUDA E VITAL. PRECISAMOS DE ENDURIUM PARA ABASTECER AS NAVES QUE VAMOS CONSTRUIR. PAGAREMOS BEM PELO QUE TROUXER. TAMBEM PRECISAMOS SABER PARA ONDE MANDAR OS COLONOS.r   SUA NAVE LEVA DRONES GUIADOS. USE-OS PARA REGISTRAR OS PLANETAS QUE RECOMENDA. ASSIM PODEREMOS ENVIAR OS COLONOS O QUANTO ANTES.r   INSTALAMOS UM SENSOR QUE INFORMA A CONDICAO DA ESTRELA AO ENTRAR EM CADA SISTEMA. O COMPUTADOR AVISARA SE UMA ERUPCAO ESTIVER PROXIMA.r   REDOBRE O CUIDADO EM SISTEMAS COM INSTABILIDADE MAIS QUE LEVE. SER ATINGIDO POR UMA ERUPCAO SOLAR SERIA FATAL.r   O MANUAL EXPLICA COMO AVALIAR PLANETAS PARA COLONIZACAO. BOAS RECOMENDACOES RENDEM RECOMPENSAS. INDICAR UM PLANETA INABITAVEL RESULTA EM MULTA.r   PENSE BEM ANTES DE REGISTRAR UM PLANETA.r",
         "terminator": 255,
         "references": [
           "0x03032A"
@@ -7240,7 +7240,7 @@
         "offset_hex": "0x0317C0",
         "offset": 202688,
         "english": "10-02-4620  SELLING ARTIFACTSr   ONE OF OUR SHIPS HAS REPORTED THAT THE THRYNN HAVE OFFERED TO BUY ARTIFACTS FROM THEM AT INFLATED RATES.  WE URGE YOU NOT TO DO THIS.r   INASMUCH AS IT MAY FURTHER RELATIONS WITH THEM THIS IS UNDERSTANDABLE, BUT WE DO NOT WISH TO SACRIFICE WHAT WE MIGHT BE ABLE TO LEARN FROM THESE ARTIFACTS.r",
-        "portuguese": "10-02-4620  VENDA DE ARTEFATOSr   UMA NAVE NOSSA RELATOU QUE OS THRYNN OFERECERAM PRECOS ALTISSIMOS POR ARTEFATOS. PEDIMOS QUE NAO VENDAM.r   ENTENDEMOS QUE ISSO PODERIA MELHORAR AS RELACOES COM ELES, MAS NAO QUEREMOS ABRIR MAO DO QUE PODEMOS APRENDER COM ESSES OBJETOS.r",
+        "portuguese": "10-02-4620  VENDA DE ARTEFATOSr   UMA NAVE NOSSA RELATOU QUE OS THRYNN OFERECERAM PRECOS ALTISSIMOS POR ARTEFATOS. EVITEM VENDER SEUS ARTEFATOS.r   ENTENDEMOS QUE ISSO PODERIA MELHORAR AS RELACOES COM ELES, MAS NAO QUEREMOS ABRIR MAO DO QUE PODEMOS APRENDER COM ESSES OBJETOS.r",
         "terminator": 255,
         "references": [
           "0x030352"
@@ -7369,7 +7369,7 @@
         "offset_hex": "0x0320F0",
         "offset": 205040,
         "english": "Gt   INVOICE - ...SECOND SHIPMENT OF IRIDIUM TO ARRIVE AT 56N X 16W H.Q. ON MARDAN 2 NO LATER THAN THE THIRD DAY OF... r   LOG - ...PEOPLE ARE PANICKING.  THE SOLAR FLARES ARE INTENSIFYING.  THE BEST ESTIMATES GIVE US 3 DAYS AT THE OUTSIDE.    LOG ENTRY 2-28-3480  SURFACE TEMP. IS AT 150 DEGREES C; ONLY BEING THIS FAR UNDERGROUND HAS KEPT US ALIVE THIS LONG... r   CORNERSTONE INSCRIPTION - BEN AND ANNA\\S ACADEMY OF INDEPENDENT THINKING ",
-        "portuguese": "Gt   FATURA - ...SEGUNDA REMESSA DE IRIDIO PARA O QG EM 56N X 16W, MARDAN 2, ATE O TERCEIRO DIA DE... r   DIARIO - ...HA PANICO. AS ERUPCOES SOLARES SE INTENSIFICAM. TEMOS NO MAXIMO 3 DIAS.    REGISTRO 2-28-3480 - A SUPERFICIE ATINGIU 150 GRAUS C. SO ESTAMOS VIVOS POR ESTARMOS TAO FUNDO NO SUBSOLO... r   PEDRA FUNDAMENTAL - ACADEMIA DO PENSAMENTO INDEPENDENTE DE BEN E ANNA.",
+        "portuguese": "Gt   FATURA - ...SEGUNDA REMESSA DE IRIDIO PARA O QG EM 56N X 16W, MARDAN 2, ATE O TERCEIRO DIA DE... r   DIARIO - ...A POPULACAO ESTA EM PANICO. AS ERUPCOES SOLARES SE INTENSIFICAM. TEMOS NO MAXIMO 3 DIAS.    REGISTRO 28 FEV 3480 - A SUPERFICIE ATINGIU 150 GRAUS C. SO SOBREVIVEMOS GRACAS A PROFUNDIDADE DO ABRIGO... r   PEDRA FUNDAMENTAL - ACADEMIA DO PENSAMENTO INDEPENDENTE DE BEN E ANNA.",
         "terminator": 255,
         "references": [],
         "type": "standard",
@@ -7511,7 +7511,7 @@
         "offset_hex": "0x032A5C",
         "offset": 207452,
         "english": "   LETTER - ...HEREBY REQUEST THAT THE RESEARCHERS AT THE MARS POLAR STATION BE DIRECTED TO LOOK INTO THIS AND ... r   NOTICE - TO ALL PERSONNEL - EARTH BASE ONE, AT 12N X 104W IS TEMPORARILY QUARANTINED DUE TO... r   REQUEST - ...MINING STATIONS 25 THROUGH 158 ON PLANET 4 REQUEST IMMEDIATE SUPPLIES.  WE ARE... ",
-        "portuguese": "   CARTA - ...SOLICITO QUE OS PESQUISADORES DA ESTACAO POLAR DE MARTE INVESTIGUEM ISSO E... r   AVISO GERAL - A BASE TERRA UM, EM 12N X 104W, ESTA EM QUARENTENA TEMPORARIA DEVIDO A... r   PEDIDO - ...AS MINAS 25 A 158 DO PLANETA 4 SOLICITAM SUPRIMENTOS URGENTES. ESTAMOS...",
+        "portuguese": "   CARTA - ...SOLICITO QUE OS PESQUISADORES DA ESTACAO POLAR DE MARTE INVESTIGUEM ISSO E... r   AVISO GERAL - A BASE TERRA 1, EM 12N X 104W, ESTA EM QUARENTENA TEMPORARIA DEVIDO A... r   PEDIDO - ...AS MINAS 25 A 158 DO PLANETA 4 SOLICITAM SUPRIMENTOS URGENTES. ESTAMOS...",
         "terminator": 255,
         "references": [
           "0x03208A"
@@ -11490,19 +11490,23 @@
         "offset_hex": "0x07673D",
         "offset": 485181,
         "english": "CHARGES",
-        "portuguese": "NOS",
+        "portuguese": "POTENCIA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07674D",
         "offset": 485197,
         "english": "LOCATES",
-        "portuguese": "DETECTA",
+        "portuguese": "LOCALIZA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076755",
@@ -11511,36 +11515,44 @@
         "portuguese": "ARTEFATOS",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07675F",
         "offset": 485215,
         "english": "ON PLANET",
-        "portuguese": "!NO!ASTRO",
+        "portuguese": "NO!PLANETA",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07676A",
         "offset": 485226,
         "english": "INCREASES",
-        "portuguese": "AUMENTA",
+        "portuguese": "MELHORA!O",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076779",
         "offset": 485241,
         "english": "EFFICIENCY",
-        "portuguese": "!EFIC!NAVE",
+        "portuguese": "DA!NAVE",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07678B",
@@ -11549,17 +11561,21 @@
         "portuguese": "SPEMIN",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076792",
         "offset": 485266,
         "english": "OBSEQUIOUS",
-        "portuguese": " SUBMISSOS",
+        "portuguese": "SUBMISSOS",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07679E",
@@ -11568,7 +11584,9 @@
         "portuguese": "ANALISA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767AF",
@@ -11577,82 +11595,100 @@
         "portuguese": "TELEPORTA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767B9",
         "offset": 485305,
         "english": "TV!BACK",
-        "portuguese": "O!VT",
+        "portuguese": "O!VT!PARA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767C1",
         "offset": 485313,
         "english": "TO!SHIP",
-        "portuguese": "!A!NAVE",
+        "portuguese": "A!NAVE",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767D0",
         "offset": 485328,
         "english": "NEARBY",
-        "portuguese": "FLUXOS",
+        "portuguese": "NO!MAPA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767D7",
         "offset": 485335,
         "english": "FLUXES",
-        "portuguese": "PERTO",
+        "portuguese": "OS!FLUXOS",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767E1",
         "offset": 485345,
         "english": "STARMAP",
-        "portuguese": "   MAPA",
+        "portuguese": "PROXIMOS",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767F0",
         "offset": 485360,
         "english": "NEARBY",
-        "portuguese": "NAVES",
+        "portuguese": "NO!MAPA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x0767F7",
         "offset": 485367,
         "english": "ENCOUNTERS",
-        "portuguese": "PROXIMAS",
+        "portuguese": "CONTATOS",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076805",
         "offset": 485381,
         "english": "STARMAP",
-        "portuguese": "   MAPA",
+        "portuguese": "PROXIMOS",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07680E",
@@ -11661,7 +11697,9 @@
         "portuguese": "TELEPORTA",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076818",
@@ -11670,7 +11708,9 @@
         "portuguese": "VOCE!EM",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076821",
@@ -11679,17 +11719,21 @@
         "portuguese": "CASO!DE",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x07682C",
         "offset": 485420,
         "english": "TROUBLE",
-        "portuguese": " PERIGO",
+        "portuguese": "PERIGO",
         "terminator": null,
         "references": [],
         "type": "standard",
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       },
       {
         "offset_hex": "0x076833",
@@ -11865,7 +11909,8 @@
         "references": [
           "0x00F678"
         ],
-        "type": "standard"
+        "type": "standard",
+        "prefix": "INATIVAS."
       },
       {
         "offset_hex": "0x0768F1",
@@ -18353,11 +18398,13 @@
         "offset_hex": "0x07669E",
         "offset": 485022,
         "english": "NONE",
-        "portuguese": "NADA",
+        "portuguese": "NENHUMA",
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18372,11 +18419,13 @@
         "offset_hex": "0x0766C8",
         "offset": 485064,
         "english": "PLANET",
-        "portuguese": "!CRIST",
+        "portuguese": "DE!CRISTAL",
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18391,11 +18440,13 @@
         "offset_hex": "0x0766E7",
         "offset": 485095,
         "english": "DEFENSES",
-        "portuguese": " CRISTAL",
+        "portuguese": "CRISTAL",
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18410,11 +18461,13 @@
         "offset_hex": "0x0766FD",
         "offset": 485117,
         "english": "FRIENDLY",
-        "portuguese": "  AMIGOS",
+        "portuguese": "AMIGAVEIS",
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18429,11 +18482,13 @@
         "offset_hex": "0x07671D",
         "offset": 485149,
         "english": "PLANET",
-        "portuguese": " ASTRO",
+        "portuguese": "PLANETA",
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18452,7 +18507,9 @@
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18467,11 +18524,13 @@
         "offset_hex": "0x076745",
         "offset": 485189,
         "english": "LASERS",
-        "portuguese": "LASERS",
+        "portuguese": "DOS!LASERS",
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18490,7 +18549,9 @@
         "references": [],
         "type": "standard",
         "terminator": null,
-        "high_bit": true
+        "high_bit": true,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18505,10 +18566,12 @@
         "offset_hex": "0x0766A4",
         "offset": 485028,
         "english": "IDENTIFIES",
-        "portuguese": "LOCALIZA",
+        "portuguese": "LOCALIZA!O",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18523,10 +18586,12 @@
         "offset_hex": "0x0766AF",
         "offset": 485039,
         "english": "CONTROL",
-        "portuguese": "NUCLEO",
+        "portuguese": "NUCLEO!DE",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18541,10 +18606,12 @@
         "offset_hex": "0x0766B7",
         "offset": 485047,
         "english": "NEXUS ON",
-        "portuguese": "DE!CTRL",
+        "portuguese": "CONTROLE",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18559,10 +18626,12 @@
         "offset_hex": "0x0766C0",
         "offset": 485056,
         "english": "CRYSTAL",
-        "portuguese": "PLANETA",
+        "portuguese": "NO!PLANETA",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18577,10 +18646,12 @@
         "offset_hex": "0x0766D0",
         "offset": 485072,
         "english": "NEGATES",
-        "portuguese": "ANULA",
+        "portuguese": "ANULA!AS",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18595,10 +18666,12 @@
         "offset_hex": "0x0766D8",
         "offset": 485080,
         "english": "CRYSTAL",
-        "portuguese": "DEFESAS",
+        "portuguese": "DEFESAS!DO",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18613,10 +18686,12 @@
         "offset_hex": "0x0766E0",
         "offset": 485088,
         "english": "PLANET",
-        "portuguese": "PLAN",
+        "portuguese": "PLANETA!DE",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18631,10 +18706,12 @@
         "offset_hex": "0x0766F1",
         "offset": 485105,
         "english": "MAKES",
-        "portuguese": "TORNA",
+        "portuguese": "TORNA!OS",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18652,7 +18729,9 @@
         "portuguese": "BOMBA",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18667,10 +18746,12 @@
         "offset_hex": "0x07670E",
         "offset": 485134,
         "english": "BOMBS",
-        "portuguese": "PLAN",
+        "portuguese": "PLANETARIA",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18685,10 +18766,12 @@
         "offset_hex": "0x076715",
         "offset": 485141,
         "english": "DROP!ON",
-        "portuguese": "USE!NO",
+        "portuguese": "SOLTE!NO",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18706,7 +18789,9 @@
         "portuguese": "APARELHO",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18721,10 +18806,12 @@
         "offset_hex": "0x076737",
         "offset": 485175,
         "english": "SUPER",
-        "portuguese": "TURBO",
+        "portuguese": "AUMENTA!A",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18739,10 +18826,12 @@
         "offset_hex": "0x076774",
         "offset": 485236,
         "english": "SHIP",
-        "portuguese": "A",
+        "portuguese": "RENDIMENTO",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18757,10 +18846,12 @@
         "offset_hex": "0x076785",
         "offset": 485253,
         "english": "MAKES",
-        "portuguese": "TORNA",
+        "portuguese": "TORNA!OS",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18775,10 +18866,12 @@
         "offset_hex": "0x0767CA",
         "offset": 485322,
         "english": "SHOWS",
-        "portuguese": "EXIBE",
+        "portuguese": "MOSTRA",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18793,10 +18886,12 @@
         "offset_hex": "0x0767DE",
         "offset": 485342,
         "english": "ON",
-        "portuguese": "NO",
+        "portuguese": "MAIS",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18811,10 +18906,12 @@
         "offset_hex": "0x0767EA",
         "offset": 485354,
         "english": "SHOWS",
-        "portuguese": "EXIBE",
+        "portuguese": "MOSTRA",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18829,10 +18926,12 @@
         "offset_hex": "0x076802",
         "offset": 485378,
         "english": "ON",
-        "portuguese": "NO",
+        "portuguese": "MAIS",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   },
@@ -18937,6 +19036,26 @@
           "0x00AEC2"
         ],
         "type": "standard"
+      }
+    ]
+  },
+  {
+    "block_id": 278,
+    "start_offset_hex": "0x0766F7",
+    "end_offset_hex": "0x0766FC",
+    "type": "standard",
+    "keep_in_place": true,
+    "items": [
+      {
+        "offset_hex": "0x0766F7",
+        "offset": 485111,
+        "english": "VELOX",
+        "portuguese": "VELOX",
+        "terminator": 0,
+        "references": [],
+        "type": "standard",
+        "max_length": 10,
+        "artifact_row": true
       }
     ]
   }
