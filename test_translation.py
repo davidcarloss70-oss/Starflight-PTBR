@@ -56,6 +56,44 @@ class Catalog(unittest.TestCase):
             packed = graphics.pack(data)
             self.assertEqual(graphics.unpack(packed, 0), (data, len(packed)))
 
+    def test_campaign_messages(self):
+        try:
+            source = c.source_file().read_bytes()
+        except ValueError:
+            self.skipTest("ROM local ausente")
+        out = c.build(source, self.blocks, lambda _: None)
+        subjects = self.items[0x1f417]["portuguese"].split("r")
+        self.assertEqual(len(subjects), 5)
+        for n, text in enumerate(subjects[:4]):
+            target = struct.unpack_from(">I", out, 0x1f44a+n*4)[0]
+            self.assertEqual(out[target:target+len(text)+1], (text+"r").encode())
+        self.assertEqual(out[0x1f38e:0x1f398].strip(), b"DECLARAR")
+        # As 7 sequências precisam chegar ao FF duplo, sem perder a segunda linha.
+        for n in range(7):
+            pos = struct.unpack_from(">I", out, 0x387bc+4*n)[0]
+            for _ in range(1 if n == 4 else 2):
+                expected = self.items[pos+2]["portuguese"].encode()
+                stop = out.index(255, pos+2)
+                self.assertEqual(out[pos+2:stop].strip(), expected)
+                pos = stop+1
+            self.assertEqual(out[pos], 255)
+
+    def test_menu_boundaries(self):
+        slots = sorted(c.MENU_SLOTS)
+        for off, next_off in zip(slots[::2], slots[1::2]):
+            first, second = self.items[off], self.items[next_off]
+            pos, width = c.MENU_SLOTS[off]
+            cut, size = c.MENU_SLOTS[next_off]
+            self.assertEqual(pos, off)
+            self.assertEqual(pos+width+1, cut)
+            self.assertEqual(cut+size, next_off+len(second["english"]))
+            self.assertFalse(second["references"])
+            self.assertEqual(first["terminator"], 0)
+        with self.assertRaises(ValueError):
+            c.validate(self.items[0x70f96], "fixed", "  INVENT.")
+        with self.assertRaises(ValueError):
+            c.validate(self.items[0x1f417], "fixed", "TEXTOrrrASSUNTOr")
+
     def test_map_guard(self):
         try:
             source = c.source_file().read_bytes()
@@ -121,19 +159,28 @@ class Catalog(unittest.TestCase):
                     if item["references"]:
                         ref = int(item["references"][0], 16)
                         pos = int.from_bytes(out[ref:ref+4], "big")
-                    row = bytes(item["ctrl_bytes"]) + pt.encode() + b"\xff"
+                    ctrl = bytes(item["ctrl_bytes"])
+                    if item.get("center"):
+                        ctrl = c.centered(ctrl, pt)
+                    row = ctrl + pt.encode() + b"\xff"
                     self.assertEqual(out[pos:pos+len(row)], row, key)
                     pos += len(row)
                 elif pt == en:
                     self.assertEqual(original[off:off+len(old)], out[off:off+len(old)], key)
                 elif mode == "fixed":
-                    raw = out[off:off+len(old)]
+                    target, width = c.MENU_SLOTS.get(off, (off, len(en)))
+                    raw = out[target:target+width+int(not item.get("high_bit"))]
                     if item.get("high_bit"):
                         self.assertTrue(raw[-1] & 128)
                         self.assertEqual(raw[:-1] + bytes([raw[-1] & 127]), pt.encode(), key)
                     else:
                         self.assertEqual(raw[-1], old[-1], key)
-                        self.assertTrue(raw.startswith(pt.encode()), key)
+                        if item.get("center"):
+                            self.assertEqual(raw[:-1].strip(), pt.encode(), key)
+                            x = (out[off-1] & 127)//2 + len(raw) - len(raw.lstrip())
+                            self.assertEqual(x, (40-len(pt))//2)
+                        else:
+                            self.assertTrue(raw.startswith(pt.encode()), key)
                 else:
                     for ptr in item["references"]:
                         ref = int(ptr, 16)

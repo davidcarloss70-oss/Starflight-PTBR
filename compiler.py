@@ -39,16 +39,43 @@ def policy(block, item):
     return "move"
 
 
+# Estas listas são lidas em sequência. Somente a primeira linha tem ponteiro.
+# Cada par redistribui o espaço sem tocar no byte seguinte à lista.
+MENU_SLOTS = {}
+
+
+def _split_menu(first, second, end, new_first):
+    cut = first + new_first + 1  # inclui o separador 00
+    MENU_SLOTS[first] = (first, new_first)
+    MENU_SLOTS[second] = (cut, end - cut - 1)  # segunda linha termina com 00
+
+
+_split_menu(0x70d39, 0x70d47, 0x70d4c, 12)
+_split_menu(0x7627c, 0x76285, 0x7628f, 9)
+_split_menu(0x763c3, 0x763d7, 0x763df, 17)
+# As duas últimas listas terminam com o bit alto do último caractere.
+MENU_SLOTS.update({0x762a5: (0x762a5, 7), 0x762ab: (0x762ad, 6),
+                   0x762f8: (0x762f8, 6), 0x762fe: (0x762ff, 8)})
+
+
+def limit_for(item):
+    if item["offset"] in MENU_SLOTS:
+        return MENU_SLOTS[item["offset"]][1]
+    return item.get("max_length", len(item["english"]))
+
+
 def validate(item, mode, text):
     en = item["english"]
     prefix = item["offset_hex"] + " - "
     if mode == "preserve" and text != en:
         raise ValueError(prefix + "item protegido.")
     if text == en:
+        if item["offset"] in MENU_SLOTS:
+            raise ValueError(prefix + "mantenha o rótulo ajustado ao espaço do menu.")
         return
     if not text.strip() or not text.isascii() or not text.isprintable():
         raise ValueError(prefix + "use texto ASCII sem acentos. Use r para quebra de linha.")
-    limit = item.get("max_length", len(en))
+    limit = limit_for(item)
     if (mode in ("compact", "fixed") or item.get("table_entry")) and len(text) > limit:
         raise ValueError(prefix + f"{len(text)} caracteres. Limite de {limit}.")
     for marker in "*^/r%+&":
@@ -57,10 +84,24 @@ def validate(item, mode, text):
     for c in set(text):
         if c.islower() and text.count(c) > en.count(c):
             raise ValueError(prefix + "use letras maiúsculas.")
+    if item.get("high_bit") and text[-1] in " !.":
+        raise ValueError(prefix + "termine o rótulo com uma letra ou um número.")
+    if item["offset"] == 0x1f417:
+        if not text.endswith("r") or any(not t.strip() for t in text[:-1].split("r")):
+            raise ValueError(prefix + "preserve os quatro assuntos e o r final.")
+    if item["offset"] == 0x1f37e and text[16:17] != " ":
+        raise ValueError(prefix + "preserve o espaço da opção na posição 17.")
     if "ABCDEFGHIJKLMNOPQRSTUVWXYZ" in en:
         raise ValueError(prefix + "alfabeto de entrada protegido.")
     if not text.startswith(item.get("prefix", "")):
         raise ValueError(prefix + "preserve os bytes iniciais de controle.")
+
+
+def centered(position, text):
+    # As mensagens de fim de jogo usam linhas de 40 células.
+    if len(text) > 40:
+        raise ValueError("Linha longa demais para a tela de fim de jogo.")
+    return position[:1] + bytes([(position[1] & 128) + 2*((40-len(text))//2)])
 
 
 def encode(item, text):
@@ -105,6 +146,8 @@ def build(original, blocks, log=print):
                 for ref in item["references"]:
                     write(int(ref, 16), pos.to_bytes(4, "big"), cursor.to_bytes(4, "big"))
                     pointers += 1
+                if item.get("center"):
+                    control = centered(control, pt)
                 data = control + encode(item, pt)
                 if cursor + len(data) + 2 > len(rom):
                     raise ValueError("Sem espaço para o bloco compacto.")
@@ -133,11 +176,27 @@ def build(original, blocks, log=print):
                 # O último caractere de alguns menus carrega o bit de fim.
                 # Não deslocar a próxima linha nem os controles de posição.
                 pad = item.get("pad", " ")
-                padded = pt.rjust(len(en), pad) if item.get("high_bit") else pt.ljust(len(en), pad)
+                target, width = MENU_SLOTS.get(off, (off, len(en)))
+                padded = pt.rjust(width, pad) if item.get("high_bit") else pt.ljust(width, pad)
                 data = encode(item, padded)
+                if item.get("center"):
+                    ctrl = original[off-2:off]
+                    # O próximo par de coordenadas vem logo após o FF.
+                    # Manter a largura evita antecipar o fim da sequência.
+                    left = min((40-len(pt))//2, 40-width)
+                    write(off-2, ctrl, ctrl[:1] + bytes([(ctrl[1] & 128) | 2*left]))
+                    data = encode(item, (" " * ((40-len(pt))//2-left) + pt).ljust(width))
                 if item.get("independent"):
                     data = encode(item, pt).ljust(len(old), b"\xff")
-                write(off, old, data)
+                write(target, original[target:target+len(data)], data)
+                if off == 0x1f417:
+                    # Cada assunto após a quebra tem ponteiro próprio na tabela.
+                    for n, (before, after) in enumerate(zip(en.split("r")[:-1], pt.split("r")[:-1])):
+                        ref = 0x1f44a + n*4
+                        write(ref, off.to_bytes(4, "big"), target.to_bytes(4, "big"))
+                        off += len(before)+1
+                        target += len(after)+1
+                        pointers += 1
                 fixed += 1
             else:
                 data = encode(item, pt)

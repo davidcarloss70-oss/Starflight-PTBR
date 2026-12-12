@@ -17,7 +17,7 @@ Outra opção é colocar a ROM original junto do editor, com o nome `Starflight 
 | Arquivo | SHA-256 desta revisão |
 | --- | --- |
 | Original | `b3bbbdaa5700e6db2d2c2645ec73df4272daf43613b3d17fb4760fa584bcffe3` |
-| Traduzido | `a1474ed6184092e4e085ea9ba8eaa66c9dbba17c507eb4be7a18c4fc64bb6be6` |
+| Traduzido | `9c665d06b9b1d60a72b5acaea7faf62d6c6b20abc33ba43dd3eac2bf6215c65d` |
 
 ## Editar
 
@@ -30,9 +30,11 @@ Itens protegidos incluem dados gráficos, nomes e alfabetos usados para digitar.
 
 ## Limites e testes
 
-O catálogo tem 1.440 entradas. Nesta revisão, 1.335 tiveram o texto alterado e 105 foram preservadas. Esses números medem o catálogo e não representam uma porcentagem do jogo inteiro.
+O catálogo tem 1.441 entradas. Nesta revisão, 1.337 tiveram o texto alterado e 104 foram preservadas. Esses números medem o catálogo e não representam uma porcentagem do jogo inteiro.
 
-No Genesis Plus GX foram verificados o início, a entrada do nome do capitão, a primeira mensagem de Operações, a criação e atribuição de tripulação, o nome da nave, a saída da base, os menus em órbita, o salvamento e a retomada após reiniciar. A campanha completa e o hardware físico ainda não foram testados.
+No Genesis Plus GX foram verificados o início, a entrada do nome do capitão, a primeira mensagem de Operações, a criação e atribuição de tripulação, o nome da nave, a saída da base, os menus em órbita, o salvamento e a retomada após reiniciar. A exploração incluiu ainda pilotagem do VT, mapa de superfície, inventário, reserva de combustível, resgate, sensores planetários e de naves, análise, registro de planeta e os quatro assuntos específicos de uma conversa com os Menestréis.
+
+Para verificar cenas distantes entre si, foram usados estados temporários de teste no emulador. Com a data avançada na memória, foram abertas as 21 mensagens de Operações de 4620. Os testes isolados cobriram os sete motivos de derrota, o aviso de danos ao Planeta de Cristal, a cerimônia de vitória e os créditos. O IPS e a ROM gerada não contêm esses estados. Uma partida contínua até a vitória, todos os encontros, as ruínas e o hardware físico continuam sem validação integral.
 
 ### Interface e mapas
 
@@ -71,6 +73,6 @@ O arquivo [COMO_FUNCIONA_E_LIMITACOES.txt](COMO_FUNCIONA_E_LIMITACOES.txt) regis
 
 - **[davidcarloss70-oss](https://github.com/davidcarloss70-oss)** — criação e coordenação do projeto, engenharia reversa, tradução original e ferramentas.
 - **Claude (Anthropic)** — assistência na engenharia reversa e nas primeiras versões da tradução.
-- **Codex (OpenAI)** — revisão do português e das pistas, recuperação de textos bloqueados, conclusão da tradução dos cinco painéis da base, correções no compilador e no editor, proteção da borda do mapa de pouso, geração do IPS e testes no Genesis Plus GX.
+- **Codex (OpenAI)** — revisão do português e das pistas, recuperação de textos bloqueados, conclusão da tradução dos cinco painéis da base, correções no compilador e no editor, proteção da borda do mapa de pouso, ajustes de sensores, diálogos e telas finais, geração do IPS e testes no Genesis Plus GX.
 
 Esta é uma tradução de fãs. Os créditos acima dizem respeito ao projeto de tradução.

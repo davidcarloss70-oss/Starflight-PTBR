@@ -1469,7 +1469,7 @@
         "offset_hex": "0x01C686",
         "offset": 116358,
         "english": "THE CRYSTAL PLANET WAS DAMAGED, BUT NOT DESTROYED.",
-        "portuguese": "O PLANETA DE CRISTAL SOFREU DANOS, MAS RESISTIU.",
+        "portuguese": "O PLANETA DE CRISTAL FOI DANIFICADO.",
         "terminator": 255,
         "references": [
           "0x01C4D6"
@@ -1936,7 +1936,7 @@
         "offset_hex": "0x01E521",
         "offset": 124193,
         "english": "DO YOU HAVE ANY INFORMATION YOU CAN SHARE WITH US ABOUT /?",
-        "portuguese": "PODEM NOS DAR ALGUMA INFORMACAO SOBRE /?",
+        "portuguese": "O QUE PODEM NOS CONTAR SOBRE /?",
         "terminator": 255,
         "references": [
           "0x01E6E2"
@@ -2242,7 +2242,7 @@
         "offset_hex": "0x01F37E",
         "offset": 127870,
         "english": "RECEIVEING:r...r STATEMENT",
-        "portuguese": "RECEBENDO:r...r DECLARAR",
+        "portuguese": "RECEBENDO:r...r  DECLARAR",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -2318,7 +2318,7 @@
         "offset_hex": "0x01F3E2",
         "offset": 127970,
         "english": " OTHER RACES",
-        "portuguese": " OUTRAS",
+        "portuguese": " AS DEMAIS",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -2327,7 +2327,7 @@
         "offset_hex": "0x01F3EF",
         "offset": 127983,
         "english": " OLD EMPIRE",
-        "portuguese": " IMP.ANTIGO",
+        "portuguese": " O IMPERIO",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -2354,7 +2354,7 @@
         "offset_hex": "0x01F417",
         "offset": 128023,
         "english": "YOUR RACErOTHER RACESrTHE OLD EMPIRErTHE ANCIENTSr",
-        "portuguese": "SUA RACArOUTRAS RACASrIMP. ANTIGOrOS ANTIGOSr",
+        "portuguese": "SUA RACArOUTRAS RACASrO IMPERIO ANTIGOrOS ANTIGOSr",
         "terminator": 255,
         "references": [],
         "type": "standard"
@@ -8948,7 +8948,7 @@
         "offset_hex": "0x03A012",
         "offset": 237586,
         "english": "DISEMBARK",
-        "portuguese": "DESEMBAR.",
+        "portuguese": "USAR VT",
         "terminator": 255,
         "references": [
           "0x039F48"
@@ -8981,7 +8981,7 @@
         "offset_hex": "0x03A02D",
         "offset": 237613,
         "english": "TV DAMAGE",
-        "portuguese": "DANO A VT",
+        "portuguese": "DANO VT",
         "terminator": 255,
         "references": [
           "0x039F54"
@@ -9567,7 +9567,7 @@
         "offset_hex": "0x03B3D1",
         "offset": 242641,
         "english": "`          MUSIC AND SOUND",
-        "portuguese": "`          MUSICA E SOM",
+        "portuguese": "`          ROTINAS",
         "terminator": 255,
         "references": [
           "0x03B050"
@@ -9578,7 +9578,7 @@
         "offset_hex": "0x03B3EC",
         "offset": 242668,
         "english": "`          DRIVERS",
-        "portuguese": "`          DRIVERS",
+        "portuguese": "`          DE SOM",
         "terminator": 255,
         "references": [
           "0x03B054"
@@ -9622,7 +9622,7 @@
         "offset_hex": "0x03B448",
         "offset": 242760,
         "english": "`          THANKS TO",
-        "portuguese": "`        AGRADECEMOS",
+        "portuguese": "`          OBRIGADO",
         "terminator": 255,
         "references": [
           "0x03B070"
@@ -9633,7 +9633,7 @@
         "offset_hex": "0x03B45D",
         "offset": 242781,
         "english": "`          THE GODSQUAD:",
-        "portuguese": "`          GODSQUAD",
+        "portuguese": "`          AO GODSQUAD",
         "terminator": 255,
         "references": [
           "0x03B074"
@@ -9732,7 +9732,7 @@
         "offset_hex": "0x03B56D",
         "offset": 243053,
         "english": " YOU AND YOUR HEROIC CREW THE INTERSTEL",
-        "portuguese": " MEDALHA DE MERITO SUPREMO DA INTERSTEL",
+        "portuguese": " MEDALHA DE MERITO SUPREMO,",
         "terminator": 255,
         "references": [
           "0x03AF78"
@@ -9743,7 +9743,7 @@
         "offset_hex": "0x03B595",
         "offset": 243093,
         "english": " MEDAL OF SUBLIME ACHIEVEMENT, THE",
-        "portuguese": " A MAIOR HONRA CONCEDIDA AOS",
+        "portuguese": " A MAIOR HONRARIA QUE A",
         "terminator": 255,
         "references": [
           "0x03AF7C"
@@ -9754,7 +9754,7 @@
         "offset_hex": "0x03B5B8",
         "offset": 243128,
         "english": " HIGHEST HONOR ACCORDED TO INTERSTEL",
-        "portuguese": " QUE PRESTAM SERVICOS A",
+        "portuguese": " INTERSTEL CONCEDE A SEUS",
         "terminator": 255,
         "references": [
           "0x03AF80"
@@ -9765,7 +9765,7 @@
         "offset_hex": "0x03B5DD",
         "offset": 243165,
         "english": " CONTRACTORS.",
-        "portuguese": " INTERSTEL.",
+        "portuguese": " CONTRATADOS.",
         "terminator": 255,
         "references": [
           "0x03AF84"
@@ -9776,7 +9776,7 @@
         "offset_hex": "0x03B5EB",
         "offset": 243179,
         "english": " \\THANK YOU FOR SAVING EVERYTHING WE",
-        "portuguese": " \\OBRIGADO POR SALVAREM TUDO O QUE",
+        "portuguese": " OBRIGADO POR SALVAREM TUDO O QUE",
         "terminator": 255,
         "references": [
           "0x03AF88"
@@ -9787,7 +9787,7 @@
         "offset_hex": "0x03B610",
         "offset": 243216,
         "english": " HOLD DEAR.\\",
-        "portuguese": " AMAMOS.\\ ",
+        "portuguese": " AMAMOS.\\",
         "terminator": 255,
         "references": [
           "0x03AF8C"
@@ -10073,7 +10073,7 @@
         "offset_hex": "0x070D65",
         "offset": 462181,
         "english": "!DISEMBARK",
-        "portuguese": "!DESEMBAR.",
+        "portuguese": "!USAR!VT",
         "terminator": 0,
         "references": [
           "0x00822E"
@@ -10085,7 +10085,7 @@
         "offset_hex": "0x070D70",
         "offset": 462192,
         "english": "!DISTRESS!CALL",
-        "portuguese": "!!!PEDIR!AJUDA",
+        "portuguese": "!PEDIR!SOCORRO",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -10450,7 +10450,7 @@
         "offset_hex": "0x070F96",
         "offset": 462742,
         "english": "INVENTORY",
-        "portuguese": "  INVENT.",
+        "portuguese": " CARGA!VT",
         "terminator": null,
         "references": [
           "0x008898"
@@ -10723,7 +10723,7 @@
         "offset_hex": "0x07627C",
         "offset": 483964,
         "english": "!SENSORS",
-        "portuguese": "!SENSOR",
+        "portuguese": "!SENSORES",
         "terminator": 0,
         "references": [
           "0x00CA9C"
@@ -10766,7 +10766,7 @@
         "offset_hex": "0x0762AB",
         "offset": 484011,
         "english": "!STARMAP",
-        "portuguese": "!!!!MAPA",
+        "portuguese": "!!MAPA",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -10844,7 +10844,7 @@
         "offset_hex": "0x0762FE",
         "offset": 484094,
         "english": "!DISTRESS",
-        "portuguese": "!!SOCORRO",
+        "portuguese": "!SOCORRO",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -10978,25 +10978,27 @@
         "offset_hex": "0x0763A5",
         "offset": 484261,
         "english": "OBJECT!!!!!!!!!!!ORBIT NUMBER",
-        "portuguese": "OBJETO!!!!!!!!!!NUMERO ORBITA",
+        "portuguese": "OBJETO!!!!!!!!!!ORBITA!!!!!!!",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "pad": "!"
       },
       {
         "offset_hex": "0x0763C3",
         "offset": 484291,
         "english": "PREDOMINANT!SURFACE",
-        "portuguese": "SUPERFICIE!DOMIN.",
+        "portuguese": "TIPO!DE!TERRENO",
         "terminator": 0,
         "references": [],
-        "type": "standard"
+        "type": "standard",
+        "pad": "!"
       },
       {
         "offset_hex": "0x0763D7",
         "offset": 484311,
         "english": "GRAVITY",
-        "portuguese": "GRAVID.",
+        "portuguese": "GRAVIDADE",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -11142,7 +11144,7 @@
         "offset_hex": "0x07648D",
         "offset": 484493,
         "english": "!BLACK!BOX",
-        "portuguese": "!CX.!PRETA",
+        "portuguese": "!CX!PRETA",
         "terminator": 0,
         "references": [],
         "type": "standard",
@@ -11162,7 +11164,7 @@
         "offset_hex": "0x0764A6",
         "offset": 484518,
         "english": "!CRYSTAL!ORB",
-        "portuguese": "!ORBE!CRIST.",
+        "portuguese": "!ORBE!CRIST",
         "terminator": 0,
         "references": [],
         "type": "standard",
@@ -11232,7 +11234,7 @@
         "offset_hex": "0x0764F9",
         "offset": 484601,
         "english": "!RED!CYLINDER",
-        "portuguese": "!CIL.!VERM.",
+        "portuguese": "!CIL!VERMELHO",
         "terminator": 0,
         "references": [],
         "type": "standard",
@@ -11262,7 +11264,7 @@
         "offset_hex": "0x07651F",
         "offset": 484639,
         "english": "!SHIMMERING!ORB",
-        "portuguese": "!ORBE!CINTIL.",
+        "portuguese": "!ORBE!BRILHANTE",
         "terminator": 0,
         "references": [],
         "type": "standard",
@@ -11302,7 +11304,7 @@
         "offset_hex": "0x076554",
         "offset": 484692,
         "english": "!CRYSTAL!PEARL",
-        "portuguese": "!PEROLA!CRIST.",
+        "portuguese": "!!PEROLA!CRIST",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -11515,7 +11517,7 @@
         "offset_hex": "0x07675F",
         "offset": 485215,
         "english": "ON PLANET",
-        "portuguese": " NO PLAN.",
+        "portuguese": "!NO!ASTRO",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -11534,7 +11536,7 @@
         "offset_hex": "0x076779",
         "offset": 485241,
         "english": "EFFICIENCY",
-        "portuguese": "EFIC.!NAVE",
+        "portuguese": "!EFIC!NAVE",
         "terminator": null,
         "references": [],
         "type": "standard",
@@ -11628,7 +11630,7 @@
         "offset_hex": "0x0767F0",
         "offset": 485360,
         "english": "NEARBY",
-        "portuguese": "CONT.",
+        "portuguese": "NAVES",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -11637,7 +11639,7 @@
         "offset_hex": "0x0767F7",
         "offset": 485367,
         "english": "ENCOUNTERS",
-        "portuguese": "PROXIMOS",
+        "portuguese": "PROXIMAS",
         "terminator": 0,
         "references": [],
         "type": "standard"
@@ -11836,7 +11838,7 @@
         "offset_hex": "0x0768CB",
         "offset": 485579,
         "english": "WEAPON TYPE:",
-        "portuguese": "TIPO DE ARMA",
+        "portuguese": "ARMAMENTO:",
         "terminator": 255,
         "references": [
           "0x00F692"
@@ -11847,7 +11849,7 @@
         "offset_hex": "0x0768D8",
         "offset": 485592,
         "english": "WEAPON STATUS:",
-        "portuguese": "ESTADO ARMAS:",
+        "portuguese": "ARMAS:",
         "terminator": 255,
         "references": [
           "0x00F662"
@@ -12679,7 +12681,8 @@
           "0x038726"
         ],
         "type": "compact",
-        "max_length": 11
+        "max_length": 11,
+        "center": true
       },
       {
         "offset_hex": "0x0389BA",
@@ -12694,7 +12697,8 @@
         "terminator": 255,
         "references": [],
         "type": "compact",
-        "max_length": 33
+        "max_length": 33,
+        "center": true
       },
       {
         "offset_hex": "0x0389DE",
@@ -12705,11 +12709,12 @@
           6
         ],
         "english": "THE MISSION, TRILLIONS OF LIVES",
-        "portuguese": "TRILHOES DE VIDAS FORAM",
+        "portuguese": "TRILHOES DE VIDAS SE",
         "terminator": 255,
         "references": [],
         "type": "compact",
-        "max_length": 31
+        "max_length": 31,
+        "center": true
       },
       {
         "offset_hex": "0x038A00",
@@ -12720,11 +12725,12 @@
           134
         ],
         "english": "HAVE BEEN LOST.",
-        "portuguese": "PERDIDAS.",
+        "portuguese": "PERDERAM.",
         "terminator": 255,
         "references": [],
         "type": "compact",
-        "max_length": 15
+        "max_length": 15,
+        "center": true
       }
     ],
     "relocate_compact": true
@@ -16857,10 +16863,11 @@
         "offset_hex": "0x0387DA",
         "offset": 231386,
         "english": "YOU HAVE ALLOWED YOUR CREW AND YOURSELF",
-        "portuguese": "   VOCE E SUA TRIPULACAO SE AFOGARAM   ",
+        "portuguese": "VOCE E SUA TRIPULACAO SE AFOGARAM",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16875,10 +16882,11 @@
         "offset_hex": "0x038804",
         "offset": 231428,
         "english": "TO DROWN INSIDE YOUR TERRAIN VEHICLE.",
-        "portuguese": "     DENTRO DO VEICULO TERRESTRE.    ",
+        "portuguese": "DENTRO DO VEICULO TERRESTRE.",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16893,10 +16901,11 @@
         "offset_hex": "0x03882D",
         "offset": 231469,
         "english": "YOUR SHIP HAS BEEN CRUSHED BY THE",
-        "portuguese": "    SUA NAVE FOI ESMAGADA PELA   ",
+        "portuguese": "SUA NAVE FOI ESMAGADA PELA",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16911,10 +16920,11 @@
         "offset_hex": "0x038851",
         "offset": 231505,
         "english": "GRAVITATIONAL FIELD OF A GAS GIANT.",
-        "portuguese": "  GRAVIDADE DE UM GIGANTE GASOSO.  ",
+        "portuguese": "GRAVIDADE DE UM GIGANTE GASOSO.",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16929,10 +16939,11 @@
         "offset_hex": "0x038878",
         "offset": 231544,
         "english": "YOUR SHIP\\S HULL HAS BEEN MELTED DUE",
-        "portuguese": " O CASCO DA NAVE DERRETEU DEVIDO A  ",
+        "portuguese": "O CASCO DA NAVE DERRETEU DEVIDO A",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16947,10 +16958,11 @@
         "offset_hex": "0x03889F",
         "offset": 231583,
         "english": "TO RADIATION FROM THE CRYSTAL PLANET.",
-        "portuguese": "   RADIACAO DO PLANETA DE CRISTAL.   ",
+        "portuguese": "RADIACAO DO PLANETA DE CRISTAL.",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16965,10 +16977,11 @@
         "offset_hex": "0x0388C8",
         "offset": 231624,
         "english": "YOUR SHIP HAS BEEN DESTROYED CRASHING",
-        "portuguese": "  SUA NAVE FOI DESTRUIDA AO COLIDIR  ",
+        "portuguese": "SUA NAVE FOI DESTRUIDA AO COLIDIR",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -16983,10 +16996,11 @@
         "offset_hex": "0x0388F0",
         "offset": 231664,
         "english": "ON A PLANET.",
-        "portuguese": "COM O SOLO. ",
+        "portuguese": "COM O SOLO.",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -17001,10 +17015,11 @@
         "offset_hex": "0x038900",
         "offset": 231680,
         "english": "YOUR CREW HAS BEEN KILLED.",
-        "portuguese": "  SUA TRIPULACAO MORREU.  ",
+        "portuguese": "TODA A TRIPULACAO MORREU.",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -17019,10 +17034,11 @@
         "offset_hex": "0x03891E",
         "offset": 231710,
         "english": "THE SYSTEM YOU WERE IN HAS FLARED,",
-        "portuguese": "  A ESTRELA DO SISTEMA EXPLODIU,  ",
+        "portuguese": "A ESTRELA DO SISTEMA EXPLODIU,",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -17037,10 +17053,11 @@
         "offset_hex": "0x038943",
         "offset": 231747,
         "english": "KILLING YOU AND YOUR CREW.",
-        "portuguese": "  MATANDO TODOS A BORDO.  ",
+        "portuguese": "MATANDO TODOS A BORDO.",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -17055,10 +17072,11 @@
         "offset_hex": "0x038961",
         "offset": 231777,
         "english": "YOUR SHIP HAS BEEN DESTROYED IN",
-        "portuguese": "   SUA NAVE FOI DESTRUIDA EM   ",
+        "portuguese": "SUA NAVE FOI DESTRUIDA EM",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -17076,7 +17094,8 @@
         "portuguese": "COMBATE",
         "references": [],
         "type": "standard",
-        "terminator": 255
+        "terminator": 255,
+        "center": true
       }
     ]
   },
@@ -17091,7 +17110,7 @@
         "offset_hex": "0x039DE8",
         "offset": 237032,
         "english": "INSTANT",
-        "portuguese": "IMEDIAT",
+        "portuguese": "NA HORA",
         "references": [],
         "type": "standard",
         "terminator": 255
@@ -17145,7 +17164,7 @@
         "offset_hex": "0x039DFC",
         "offset": 237052,
         "english": "SLOW",
-        "portuguese": "LENT",
+        "portuguese": "DEV.",
         "references": [],
         "type": "standard",
         "terminator": 255
@@ -17809,7 +17828,7 @@
         "offset_hex": "0x00C072",
         "offset": 49266,
         "english": "!ENTER!SYSTEM",
-        "portuguese": "!ENTRAR!SIST.",
+        "portuguese": "!ACESSAR!SIST",
         "references": [],
         "type": "standard",
         "terminator": null,
@@ -18205,10 +18224,11 @@
         "offset_hex": "0x070D47",
         "offset": 462151,
         "english": "!MAP",
-        "portuguese": "MAPA",
+        "portuguese": "!MAPA",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "pad": "!"
       }
     ]
   },
@@ -18241,7 +18261,7 @@
         "offset_hex": "0x070EF5",
         "offset": 462581,
         "english": "LOST",
-        "portuguese": "PERD",
+        "portuguese": "FORA",
         "references": [],
         "type": "standard",
         "terminator": 255
@@ -18277,10 +18297,11 @@
         "offset_hex": "0x0762A5",
         "offset": 484005,
         "english": "!LAND",
-        "portuguese": "!SOLO",
+        "portuguese": "!POUSAR",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "pad": "!"
       }
     ]
   },
@@ -18295,10 +18316,11 @@
         "offset_hex": "0x0762F8",
         "offset": 484088,
         "english": "!HAIL",
-        "portuguese": "!CHAM",
+        "portuguese": "!FALAR",
         "references": [],
         "type": "standard",
-        "terminator": 0
+        "terminator": 0,
+        "pad": "!"
       }
     ]
   },
@@ -18350,7 +18372,7 @@
         "offset_hex": "0x0766C8",
         "offset": 485064,
         "english": "PLANET",
-        "portuguese": "CRIST.",
+        "portuguese": "!CRIST",
         "references": [],
         "type": "standard",
         "terminator": null,
@@ -18519,7 +18541,7 @@
         "offset_hex": "0x0766B7",
         "offset": 485047,
         "english": "NEXUS ON",
-        "portuguese": "DE CTRL.",
+        "portuguese": "DE!CTRL",
         "references": [],
         "type": "standard",
         "terminator": 0
@@ -18591,7 +18613,7 @@
         "offset_hex": "0x0766E0",
         "offset": 485088,
         "english": "PLANET",
-        "portuguese": "PLAN.",
+        "portuguese": "PLAN",
         "references": [],
         "type": "standard",
         "terminator": 0
@@ -18645,7 +18667,7 @@
         "offset_hex": "0x07670E",
         "offset": 485134,
         "english": "BOMBS",
-        "portuguese": "PLAN.",
+        "portuguese": "PLAN",
         "references": [],
         "type": "standard",
         "terminator": 0
@@ -18892,6 +18914,27 @@
         "terminator": 255,
         "references": [
           "0x01C254"
+        ],
+        "type": "standard"
+      }
+    ]
+  },
+  {
+    "block_id": 277,
+    "start_offset_hex": "0x070DA8",
+    "end_offset_hex": "0x070DAD",
+    "type": "standard",
+    "keep_in_place": true,
+    "items": [
+      {
+        "offset_hex": "0x070DA8",
+        "offset": 462248,
+        "english": "RESRV",
+        "portuguese": "BAIXO",
+        "terminator": null,
+        "high_bit": true,
+        "references": [
+          "0x00AEC2"
         ],
         "type": "standard"
       }

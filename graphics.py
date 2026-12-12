@@ -187,6 +187,7 @@ def apply(rom, original, cursor, write):
             write(pos, (layout+4).to_bytes(4, "big"), (new_map+4).to_bytes(4, "big"))
 
     altitude(original, write)
+    sensors(original, write)
     # Painel de voo e mapa estelar usam conjuntos distintos de letras.
     for start, count, word in [
         (0xb6750, 3, "COMB"), (0xb67f0, 5, "ESCUDO"), (0xb68b0, 5, "BLIND"),
@@ -222,3 +223,47 @@ def altitude(original, write):
             cells.append((b"\x11"*4 + glyph + b"\x11"*4) if count == 2
                          else old[i*32:i*32+8] + glyph)
         write(start, old, b"".join(cells))
+
+def sensors(original, write):
+    """O painel de planetas e o de naves têm cópias próprias dos rótulos."""
+    # Fonte compacta para a largura disponível antes dos números.
+    narrow = {
+        "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+        "A": ("0110", "1001", "1001", "1111", "1001", "1001", "1001"),
+        "S": ("0111", "1000", "1000", "0110", "0001", "0001", "1110"),
+        "D": ("1110", "1001", "1001", "1001", "1001", "1001", "1110"),
+        "N": ("1001", "1101", "1101", "1011", "1011", "1001", "1001"),
+        "O": ("0110", "1001", "1001", "1001", "1001", "1001", "0110"),
+        ":": ("0", "1", "1", "0", "0", "1", "1"),
+    }
+
+    def paint(index, count, word, y, compact=False):
+        start = base + 32 * index
+        old = original[start:start+count*32]
+        rows = ["".join(old[32*j+4*k:32*j+4*k+4].hex() for j in range(count))
+                for k in range(8)]
+        for k in range(7):
+            if compact:
+                line = "0".join(narrow[ch][k] for ch in word)
+            else:
+                line = "0".join(f"{FONT[ch][k]:05b}" for ch in word)
+            if len(line) > count*8:
+                raise ValueError("Legenda de sensor muito longa.")
+            rows[k+y] = line.center(count*8, "0").translate(str.maketrans("01", "32"))
+        new = bytes.fromhex("".join(row[x:x+8] for x in range(0, 8*count, 8) for row in rows))
+        write(start, old, new)
+
+    for base in (0xe1e64, 0xf2c04):
+        # A inicial original se estendia até a moldura superior.
+        write(base+88, original[base+88:base+96], b"\x33"*8)
+        paint(6, 6, "SENSORES", 0)
+        # A borda esquerda contém um pixel da antiga letra M em cada linha.
+        edge = base + 13*32
+        old = original[edge:edge+32]
+        write(edge, old, bytes(x | 1 if n%4 == 3 else x for n, x in enumerate(old)))
+        paint(14, 4, "MASSA:", 1, True)
+        if base == 0xe1e64:
+            paint(22, 3, "TON", 0)
+        else:
+            paint(18, 3, "TON", 0)
+            paint(24, 3, "DANO:", 0, True)

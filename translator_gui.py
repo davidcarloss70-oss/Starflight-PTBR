@@ -3,7 +3,7 @@ import sys
 import tkinter as tk
 from tkinter import ttk, messagebox
 
-from compiler import JSON_INPUT, compile_rom, policy, save_atomic, validate
+from compiler import limit_for, JSON_INPUT, compile_rom, policy, save_atomic, validate
 
 
 def is_risky(english_text):
@@ -223,7 +223,7 @@ class TranslatorApp(tk.Tk):
             self.portuguese_text.configure(state="disabled")
             self.detail_flag_var.set("Item protegido. Os dados originais serão mantidos.")
         elif mode in ("fixed", "compact") or item.get("table_entry"):
-            limit = item.get("max_length", len(item["english"]))
+            limit = limit_for(item)
             self.detail_flag_var.set(f"Limite de {limit} caracteres. Preserve controles e use maiúsculas sem acentos.")
         else:
             self.detail_flag_var.set("Texto realocável. Preserve controles e use maiúsculas sem acentos.")
