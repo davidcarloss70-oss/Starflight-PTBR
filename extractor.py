@@ -1,10 +1,11 @@
 import os
 import json
 
-ROM_PATH = "starflight_original.bin"
-JSON_OUTPUT = "texts_to_translate.json"
+from compiler import source_file
+JSON_OUTPUT = "texts_extracted.json"
 
 def extract():
+    ROM_PATH = source_file()
     if not os.path.exists(ROM_PATH):
         print(f"Erro: ROM original não encontrada em '{ROM_PATH}'")
         return
@@ -287,7 +288,7 @@ def extract():
     for cb in compact_blocks:
         items_data = []
         for idx_item, s in enumerate(cb["items"]):
-            r_list = cb["refs"] if idx_item == 0 else []
+            r_list = [r for r in cb["refs"] if int.from_bytes(rom_data[r:r+4], "big") == s["ctrl_offset"]]
             items_data.append({
                 "offset_hex": f"0x{s['text_offset']:06X}",
                 "ctrl_offset_hex": f"0x{s['ctrl_offset']:06X}",

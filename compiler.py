@@ -1,167 +1,183 @@
-import os
+"""Compilador da edição USA/Europe v1.1. Usado pela interface e pelo terminal."""
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+import hashlib
 import json
+import struct
+import sys
 
-ROM_INPUT = "starflight_original.bin"
-ROM_OUTPUT = "starflight_translated.bin"
-JSON_INPUT = "texts_to_translate.json"
-EXPANDED_SIZE = 2 * 1024 * 1024  # 2MB
-START_EXPANDED_OFFSET = 0x100000 # 1MB
+BASE = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
+ROM_INPUT = BASE / "starflight_original.bin"
+ROM_OUTPUT = BASE / "starflight_translated.bin"
+JSON_INPUT = BASE / "texts_to_translate.json"
+SHA256 = "b3bbbdaa5700e6db2d2c2645ec73df4272daf43613b3d17fb4760fa584bcffe3"
+SIZE = 0x100000
 
-def compile_rom():
-    if not os.path.exists(ROM_INPUT):
-        print(f"Erro: ROM original não encontrada em '{ROM_INPUT}'")
+
+def source_file():
+    if ROM_INPUT.is_file() and ROM_INPUT.stat().st_size:
+        return ROM_INPUT
+    candidates = [f for f in BASE.glob("Starflight*.md") if f.stat().st_size == SIZE]
+    if len(candidates) != 1:
+        raise ValueError("Coloque a ROM original v1.1 de 1 MiB em starflight_original.bin.")
+    return candidates[0]
+
+
+def policy(block, item):
+    if block.get("preserve") or item.get("preserve"):
+        return "preserve"
+    if block.get("relocate_compact"):
+        return "compact"
+    if block.get("keep_in_place"):
+        return "fixed"
+    if block.get("type") == "compact" or any(not i.get("references") for i in block["items"]):
+        return "preserve"  # Extrações novas ainda sem revisão
+    return "move"
+
+
+def validate(item, mode, text):
+    en = item["english"]
+    prefix = item["offset_hex"] + " - "
+    if mode == "preserve" and text != en:
+        raise ValueError(prefix + "item protegido.")
+    if text == en:
         return
-        
-    if not os.path.exists(JSON_INPUT):
-        print(f"Erro: Arquivo JSON de tradução não encontrado em '{JSON_INPUT}'")
-        return
+    if not text.strip() or not text.isascii() or not text.isprintable():
+        raise ValueError(prefix + "use texto ASCII sem acentos. Use r para quebra de linha.")
+    limit = item.get("max_length", len(en))
+    if mode in ("compact", "fixed") and len(text) > limit:
+        raise ValueError(prefix + f"{len(text)} caracteres. Limite de {limit}.")
+    for marker in "*^/r%+&":
+        if text.count(marker) != en.count(marker):
+            raise ValueError(prefix + f"preserve as ocorrências de {marker}.")
+    for c in set(text):
+        if c.islower() and text.count(c) > en.count(c):
+            raise ValueError(prefix + "use letras maiúsculas.")
+    if "ABCDEFGHIJKLMNOPQRSTUVWXYZ" in en:
+        raise ValueError(prefix + "alfabeto de entrada protegido.")
+    if not text.startswith(item.get("prefix", "")):
+        raise ValueError(prefix + "preserve os bytes iniciais de controle.")
 
-    with open(ROM_INPUT, "rb") as f:
-        original_data = f.read()
-        
-    rom_data = bytearray(EXPANDED_SIZE)
-    rom_data[0:len(original_data)] = original_data
-    for i in range(len(original_data), EXPANDED_SIZE):
-        rom_data[i] = 0xFF
 
-    print(f"ROM carregada e expandida para {EXPANDED_SIZE} bytes.")
+def encode(item, text):
+    data = text.encode("ascii")
+    if item.get("high_bit"):
+        return data[:-1] + bytes([data[-1] | 128])
+    return data + bytes([item["terminator"]])
 
-    with open(JSON_INPUT, "r", encoding="utf-8") as f:
-        translation_blocks = json.load(f)
 
-    current_write_offset = START_EXPANDED_OFFSET
-    updated_pointers_count = 0
-    total_strings_written = 0
+def build(original, blocks, log=print):
+    if len(original) != SIZE or hashlib.sha256(original).hexdigest() != SHA256:
+        raise ValueError("ROM incompatível. Use Starflight (USA, Europe) v1.1 original, sem cabeçalho.")
+    rom = bytearray(original + b"\xff" * SIZE)
+    cursor = SIZE
+    fixed = moved = pointers = kept = 0
+    used = set()
 
-    print("Escrevendo textos traduzidos e atualizando referências...")
+    def write(pos, old, new):
+        end = pos + len(old)
+        if (len(old) != len(new) or not 0x200 <= pos < end <= SIZE
+                or original[pos:end] != old or not used.isdisjoint(range(pos, end))):
+            raise ValueError(f"Dados divergentes ou sobrepostos em 0x{pos:06X}.")
+        used.update(range(pos, end))
+        rom[pos:end] = new
 
-    for block in translation_blocks:
-        block_type = block.get("type", "standard")
-
-        if block_type == "compact":
-            # Início do bloco compacto na memória expandida
-            block_new_start = current_write_offset
-            
-            for idx_item, item in enumerate(block["items"]):
-                ctrl1, ctrl2 = item["ctrl_bytes"]
-                text_bytes = item["portuguese"].encode("latin1", errors="replace")
-                
-                # Escrever bytes de controle
-                rom_data[current_write_offset] = ctrl1
-                rom_data[current_write_offset + 1] = ctrl2
-                current_write_offset += 2
-                
-                # Escrever texto
-                rom_data[current_write_offset : current_write_offset + len(text_bytes)] = text_bytes
-                current_write_offset += len(text_bytes)
-                
-                # Escrever terminador de string (0xFF)
-                rom_data[current_write_offset] = 0xFF
-                current_write_offset += 1
-                
-                total_strings_written += 1
-
-                # Atualizar referências se houver
-                if item.get("references"):
-                    new_offset_bytes = block_new_start.to_bytes(4, "big")
-                    for ref_hex in item["references"]:
-                        ref_offset = int(ref_hex, 16)
-                        rom_data[ref_offset : ref_offset + 4] = new_offset_bytes
-                        updated_pointers_count += 1
-            
-            # Adicionar o terminador duplo de fim de bloco (0xFF 0xFF)
-            rom_data[current_write_offset] = 0xFF
-            rom_data[current_write_offset + 1] = 0xFF
-            current_write_offset += 2
-
-            # Manter alinhamento par
-            if current_write_offset % 2 != 0:
-                rom_data[current_write_offset] = 0xFF
-                current_write_offset += 1
-
-        elif block.get("keep_in_place"):
-            # Bloco marcado para NUNCA ser realocado: o texto traduzido é
-            # escrito DIRETO no endereço original, com o MESMO tamanho em
-            # bytes do texto em inglês (trunca/preenche com espaço se
-            # necessário). Usado quando dados não-texto (ex: tiles gráficos
-            # de borda/cursor) ficam colados logo depois do terminador e são
-            # lidos de forma sequencial pelo jogo - relocar o texto deixaria
-            # esses bytes gráficos originais "órfãos" no lugar velho e faria
-            # o jogo ler lixo (texto de outro item) como se fosse gráfico.
-            # Caso real: "A: LAND   C:ABORT" em 0x0196FA, seguido pelos bytes
-            # de tile do quadro do mapa/seta de seleção da tela de pouso.
+    for block in blocks:
+        if block.get("relocate_compact"):
+            # Apenas sequências verificadas, com coordenadas e FF final.
+            # Uma referência intermediária deve apontar para sua própria linha.
+            start = int(block["start_offset_hex"], 16)
+            pos = start
+            if not block["items"][0]["references"]:
+                raise ValueError(f"Bloco sem referência em {start:06X}.")
             for item in block["items"]:
-                orig_len = len(item["english"])
-                text_bytes = item["portuguese"].encode("latin1", errors="replace")
-                if len(text_bytes) != orig_len:
-                    print(f"AVISO: item 0x{item['offset']:06X} (keep_in_place) com tradução de tamanho diferente do original ({len(text_bytes)} vs {orig_len} bytes) - ajustando para não corromper dados adjacentes.")
-                    text_bytes = text_bytes[:orig_len].ljust(orig_len, b" ")
-                off = item["offset"]
-                rom_data[off:off + orig_len] = text_bytes
-                total_strings_written += 1
-        else:
-            # Bloco padrão
-            # Verificar regra do repositório: se o bloco contém itens sem referências (âncora + órfãos)
-            # e a âncora foi marcada para não mover ou se é um grupo rígido, o compilador mantém intacto
-            has_unreferenced_orphans = any(len(it.get("references", [])) == 0 for it in block["items"])
-
-            if has_unreferenced_orphans:
-                # Manter intacto para evitar desalinhamento visual na UI
-                for item in block["items"]:
-                    total_strings_written += 1
+                en, pt = item["english"], item["portuguese"]
+                validate(item, policy(block, item), pt)
+                control = bytes(item["ctrl_bytes"])
+                old = control + encode(item, en)
+                if (item["offset"] != pos + 2 or len(control) != 2
+                        or original[pos:pos+len(old)] != old):
+                    raise ValueError(f"Linha compacta inválida em {pos:06X}.")
+                for ref in item["references"]:
+                    write(int(ref, 16), pos.to_bytes(4, "big"), cursor.to_bytes(4, "big"))
+                    pointers += 1
+                data = control + encode(item, pt)
+                if cursor + len(data) + 2 > len(rom):
+                    raise ValueError("Sem espaço para o bloco compacto.")
+                rom[cursor:cursor+len(data)] = data
+                pos += len(old)
+                cursor += len(data)
+                moved += int(pt != en)
+                kept += int(pt == en)
+            if original[pos] != 255:
+                raise ValueError(f"Fim de bloco inválido em {pos:06X}.")
+            cursor = (cursor + 2) & ~1  # espaço FF de fim e alinhamento
+            continue
+        for item in block["items"]:
+            mode = policy(block, item)
+            en, pt, off = item["english"], item["portuguese"], item["offset"]
+            validate(item, mode, pt)
+            if pt == en:
+                kept += 1
+                continue
+            old = encode(item, en)
+            if original[off:off + len(old)] != old:
+                raise ValueError(f"Texto original divergente em 0x{off:06X}.")
+            if "ctrl_bytes" in item and original[off-2:off] != bytes(item["ctrl_bytes"]):
+                raise ValueError(f"Controle divergente em 0x{off:06X}.")
+            if mode == "fixed":
+                # O último caractere de alguns menus carrega o bit de fim.
+                # Não deslocar a próxima linha nem os controles de posição.
+                pad = item.get("pad", " ")
+                padded = pt.rjust(len(en), pad) if item.get("high_bit") else pt.ljust(len(en), pad)
+                data = encode(item, padded)
+                if item.get("independent"):
+                    data = encode(item, pt).ljust(len(old), b"\xff")
+                write(off, old, data)
+                fixed += 1
             else:
-                for item in block["items"]:
-                    text_bytes = item["portuguese"].encode("latin1", errors="replace")
-                    terminator_byte = item["terminator"]
+                data = encode(item, pt)
+                if cursor + len(data) > len(rom):
+                    raise ValueError("Não há mais espaço para textos na ROM expandida.")
+                rom[cursor:cursor + len(data)] = data
+                for ref in item["references"]:
+                    write(int(ref, 16), off.to_bytes(4, "big"), cursor.to_bytes(4, "big"))
+                    pointers += 1
+                cursor = (cursor + len(data) + 1) & ~1
+                moved += 1
+    if not fixed + moved:
+        raise ValueError("Não há traduções para aplicar.")
+    # Mesmo ajuste de inicialização da versão anterior, antes da soma final.
+    write(0xFFFD0, b"\x66\x02", b"\x4e\x71")
+    checksum = sum(v for v, in struct.iter_unpack(">H", rom[0x200:SIZE])) & 0xffff
+    rom[0x18e:0x190] = checksum.to_bytes(2, "big")
+    log(f"{fixed + moved} textos aplicados ({fixed} no lugar e {moved} realocados).")
+    log(f"{kept} entradas preservadas. {pointers} ponteiros atualizados.")
+    log(f"Checksum do intervalo do cabeçalho: {checksum:04X}.")
+    return bytes(rom)
 
-                    new_offset = current_write_offset
-                    rom_data[new_offset : new_offset + len(text_bytes)] = text_bytes
-                    rom_data[new_offset + len(text_bytes)] = terminator_byte
-                    
-                    current_write_offset += len(text_bytes) + 1
-                    if current_write_offset % 2 != 0:
-                        rom_data[current_write_offset] = 0xFF
-                        current_write_offset += 1
-                        
-                    total_strings_written += 1
 
-                    new_offset_bytes = new_offset.to_bytes(4, "big")
-                    for ref_hex in item["references"]:
-                        ref_offset = int(ref_hex, 16)
-                        rom_data[ref_offset : ref_offset + 4] = new_offset_bytes
-                        updated_pointers_count += 1
+def save_atomic(path, data):
+    path = Path(path)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        temp = Path(tmp.name)
+    try:
+        temp.write_bytes(data)
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
-    print(f"Total de strings processadas: {total_strings_written}")
-    print(f"Total de ponteiros atualizados: {updated_pointers_count}")
-    print(f"Dados gravados de 0x{START_EXPANDED_OFFSET:06X} até 0x{current_write_offset:06X}")
 
-    # 4. PATCH DE PROTEÇÃO ANTI-CÓPIA DA EA
-    # Endereço 0x0FFFD0: Troca de BNE (0x66 0x02) por NOP (0x4E 0x71) para
-    # desativar a trava da EA. Confere os 2 bytes exatos (não só o primeiro)
-    # e AVISA se o padrão não bater, em vez de falhar silenciosamente -
-    # se esse aviso aparecer, a ROM provavelmente vai travar em tela preta.
-    if rom_data[0x0FFFD0:0x0FFFD2] == b"\x66\x02":
-        rom_data[0x0FFFD0:0x0FFFD2] = b"\x4E\x71"
-        print("Patch de proteção anti-cópia da EA aplicado em 0x0FFFD0 (BNE -> NOP)!")
-    else:
-        print("AVISO: padrão de bytes esperado da rotina de checksum da EA não encontrado em 0x0FFFD0 - pulei o patch! A ROM provavelmente vai travar.")
+def compile_rom(log_callback=print):
+    original = source_file().read_bytes()
+    blocks = json.loads(JSON_INPUT.read_text(encoding="utf-8"))
+    output = build(original, blocks, log_callback)
+    save_atomic(ROM_OUTPUT, output)
+    log_callback(f"Arquivo gerado em {ROM_OUTPUT}")
 
-    # 5. Manter tamanho de 1MB no cabeçalho e recalcular Checksum dos primeiros 1MB
-    rom_end_in_header = int.from_bytes(rom_data[0x1A4 : 0x1A8], "big")
-    print(f"Fim da ROM mantido no cabeçalho: 0x{rom_end_in_header:08X}")
-
-    calculated_checksum = 0
-    for i in range(0x200, len(original_data), 2):
-        val = int.from_bytes(rom_data[i : i+2], "big")
-        calculated_checksum = (calculated_checksum + val) & 0xFFFF
-        
-    rom_data[0x18E : 0x190] = calculated_checksum.to_bytes(2, "big")
-    print(f"Checksum recalculado (primeiros 1MB) e gravado: 0x{calculated_checksum:04X}")
-
-    with open(ROM_OUTPUT, "wb") as f:
-        f.write(rom_data)
-        
-    print(f"ROM traduzida salva com sucesso em '{ROM_OUTPUT}'!")
 
 if __name__ == "__main__":
-    compile_rom()
+    try:
+        compile_rom()
+    except (OSError, ValueError, KeyError) as exc:
+        sys.exit(f"Erro ao compilar: {exc}")

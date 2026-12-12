@@ -8,3 +8,10 @@ dist/
 *.spec
 __pycache__/
 *.pyc
+
+# Copia local do jogo
+Starflight*.md
+texts_extracted.json
+*.srm
+*.sav
+*.state

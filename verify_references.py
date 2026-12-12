@@ -1,10 +1,11 @@
 import os
 import json
 
-ROM_PATH = "starflight_original.bin"
+from compiler import source_file
 JSON_PATH = "texts_to_translate.json"
 
 def verify():
+    ROM_PATH = source_file()
     if not os.path.exists(ROM_PATH) or not os.path.exists(JSON_PATH):
         print("Erro: Arquivos não encontrados.")
         return

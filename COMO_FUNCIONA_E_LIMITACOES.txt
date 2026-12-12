@@ -1,3 +1,11 @@
+NOTA DA REVISAO PT-BR PARA V1.1
+
+Este documento registra o funcionamento da versao anterior. Para usar a
+revisao atual, consulte README.md. O editor e a linha de comando agora
+usam compiler.py. Os grupos revisados podem receber texto de tamanho
+controlado no endereco original. Os scripts de extracao e traducao
+automatica usam texts_extracted.json para preservar o catalogo revisado.
+
 ===============================================================================
  STARFLIGHT (MEGA DRIVE / GENESIS) - TRADUCAO PT-BR
  Como funciona, o que foi feito e limitacoes conhecidas

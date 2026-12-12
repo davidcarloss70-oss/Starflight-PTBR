@@ -6,7 +6,7 @@ import urllib.parse
 import time
 import unicodedata
 
-JSON_PATH = "texts_to_translate.json"
+JSON_PATH = "texts_extracted.json"
 BATCH_SIZE = 40
 
 def remove_accents(input_str):
