@@ -288,6 +288,8 @@ def build(original, blocks, log=print):
         raise ValueError("A instrução ou a borda do mapa de pouso foi deslocada.")
     # Mesmo ajuste de inicialização da versão anterior, antes da soma final.
     write(0xFFFD0, b"\x66\x02", b"\x4e\x71")
+    import credito
+    credito.aplicar(rom, 0x110000)
     checksum = sum(v for v, in struct.iter_unpack(">H", rom[0x200:SIZE])) & 0xffff
     rom[0x18e:0x190] = checksum.to_bytes(2, "big")
     log(f"{fixed + moved} textos aplicados ({fixed} no lugar e {moved} realocados).")

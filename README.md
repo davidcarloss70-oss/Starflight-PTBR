@@ -17,7 +17,7 @@ Outra opção é colocar a ROM original junto do editor, com o nome `Starflight 
 | Arquivo | SHA-256 desta revisão |
 | --- | --- |
 | Original | `b3bbbdaa5700e6db2d2c2645ec73df4272daf43613b3d17fb4760fa584bcffe3` |
-| Traduzido | `96e8d9c794ff8ba365d1edc2b6b1d8cdf7d577e417bc237c32040d0a6f9232be` |
+| Traduzido | `62c4ef86431d69d49e6b8afbe23539eaff5e663f286f8f2e8063b910072c4c9a` |
 
 ## Editar
 
@@ -105,3 +105,9 @@ O arquivo [COMO_FUNCIONA_E_LIMITACOES.txt](COMO_FUNCIONA_E_LIMITACOES.txt) regis
 - **Codex (OpenAI)** — revisão do português e das pistas, recuperação de textos bloqueados, conclusão da tradução dos cinco painéis da base, correções no compilador e no editor, proteção da borda do mapa de pouso, correções em sensores, diálogos, registros e artefatos, testes automatizados de campanha, geração do IPS e testes no Genesis Plus GX.
 
 Esta é uma tradução de fãs. Os créditos acima dizem respeito ao projeto de tradução.
+
+## Crédito na abertura
+
+A versão atual do patch mostra [davidcarloss70-oss](https://github.com/davidcarloss70-oss) por cerca de dois segundos antes da abertura original. Para obter a atualização, aplique o IPS atual à ROM original limpa.
+
+![Crédito da tradução](credito.png)
